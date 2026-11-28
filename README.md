@@ -2,7 +2,7 @@
  
 Un juego web tipo **Clicker / Idle Tycoon** desarrollado con HTML, CSS y JavaScript puro, inspirado en el espíritu energético de **Emu Otori**. Haz clic para repartir sonrisas, contrata fans para automatizar la producción de monedas, desbloquea mejoras y lleva el espectáculo a una gira mundial.
  
-🔗 **Demo en vivo (GitHub Pages):** [https://rau-romero.github.io/MiProyectito/](https://rau-romero.github.io/MiProyectito/)
+🔗 **Demo en vivo (GitHub Pages):** [https://rau-romero.github.io/-wonderhoy-showtime-tycoon/](https://rau-romero.github.io/-wonderhoy-showtime-tycoon/)
  
 ---
  
