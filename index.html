@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>¡Wonderhoy! Clicker - Demo</title>
+  <title>¡Wonderhoy! Showtime Tycoon</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --pink-primary: #ff5fa2;
-      --pink-dark: #e03e84;
-      --pink-soft: #fff0f6;
-      --yellow-warm: #ffd13b;
+      --pink-primary: #ff4f9a;
+      --pink-dark: #d92b75;
+      --yellow-warm: #ffcf33;
       --purple-accent: #9b5de5;
     }
 
@@ -25,61 +24,61 @@
 
     body {
       font-family: 'Nunito', sans-serif;
-      background: radial-gradient(circle at 20% 20%, #ffe3f1 0%, #fff6e5 45%, #fce4f3 100%);
+      background: radial-gradient(circle at 15% 15%, #ffe0f0 0%, #fff7e6 48%, #f8e1ff 100%);
       min-height: 100vh;
       overflow-x: hidden;
       transition: background 0.6s ease;
     }
 
     body.fever-active {
-      background: radial-gradient(circle at 50% 30%, #fff2a6 0%, #ffc2e2 45%, #e5b8ff 100%);
+      background: radial-gradient(circle at 50% 25%, #fff099 0%, #ffb8df 45%, #d8b4fe 100%);
     }
 
-    h1, h2, .font-display {
+    h1, h2, h3, .font-display {
       font-family: 'Fredoka', sans-serif;
     }
 
-    /* Fondo de estrellas flotantes suaves */
-    .bg-pattern {
-      background-image: radial-gradient(#ff85b8 1.5px, transparent 1.5px), radial-gradient(#ffd13b 1.5px, #fff8fc 1.5px);
-      background-size: 48px 48px;
-      background-position: 0 0, 24px 24px;
+    .bg-dots {
+      background-image:
+        radial-gradient(#ff85b8 1.5px, transparent 1.5px),
+        radial-gradient(#ffd13b 1.5px, transparent 1.5px);
+      background-size: 44px 44px;
+      background-position: 0 0, 22px 22px;
     }
 
-    /* Animación flotante idle de Otori */
+    /* Animaciones de Otori */
     @keyframes floatIdle {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-10px) rotate(1.5deg); }
     }
 
     .otori-idle {
-      animation: floatIdle 3s ease-in-out infinite;
+      animation: floatIdle 2.9s ease-in-out infinite;
     }
 
-    /* Animación de clic (squish & bounce) */
-    @keyframes clickPop {
+    @keyframes clickSquish {
       0% { transform: scale(1) rotate(0deg); }
-      30% { transform: scale(0.88, 1.08) rotate(var(--tilt, -4deg)); }
-      65% { transform: scale(1.08, 0.94) rotate(calc(var(--tilt, -4deg) * -0.5)); }
+      28% { transform: scale(0.86, 1.1) rotate(var(--tilt, -5deg)); }
+      65% { transform: scale(1.1, 0.92) rotate(calc(var(--tilt, -5deg) * -0.5)); }
       100% { transform: scale(1) rotate(0deg); }
     }
 
     .otori-clicked {
-      animation: clickPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: clickSquish 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Números y frases flotantes al hacer clic */
+    /* Textos flotantes al hacer clic */
     @keyframes floatUpFade {
       0% {
         opacity: 1;
-        transform: translate(-50%, 0) scale(0.7);
+        transform: translate(-50%, 0) scale(0.75);
       }
       20% {
-        transform: translate(-50%, -18px) scale(1.12);
+        transform: translate(-50%, -22px) scale(1.15);
       }
       100% {
         opacity: 0;
-        transform: translate(calc(-50% + var(--drift-x, 0px)), -95px) scale(0.95);
+        transform: translate(calc(-50% + var(--drift-x, 0px)), -105px) scale(0.95);
       }
     }
 
@@ -88,22 +87,16 @@
       pointer-events: none;
       font-family: 'Fredoka', sans-serif;
       font-weight: 700;
-      z-index: 50;
-      text-shadow: 0 2px 0 #ffffff, 0 -2px 0 #ffffff, 2px 0 0 #ffffff, -2px 0 0 #ffffff, 0 4px 10px rgba(255, 95, 162, 0.35);
+      z-index: 60;
+      text-shadow: 0 2px 0 #fff, 0 -2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff, 0 4px 12px rgba(255, 79, 154, 0.4);
       animation: floatUpFade 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       white-space: nowrap;
     }
 
-    /* Onda expansiva detrás del personaje */
-    @keyframes rippleRing {
-      0% {
-        transform: translate(-50%, -50%) scale(0.6);
-        opacity: 0.75;
-      }
-      100% {
-        transform: translate(-50%, -50%) scale(1.75);
-        opacity: 0;
-      }
+    /* Onda expansiva */
+    @keyframes rippleExpand {
+      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.8; }
+      100% { transform: translate(-50%, -50%) scale(1.85); opacity: 0; }
     }
 
     .click-ripple {
@@ -113,275 +106,506 @@
       width: 220px;
       height: 220px;
       border-radius: 9999px;
-      border: 4px solid #ff70ad;
+      border: 4px solid #ff66a8;
       pointer-events: none;
-      animation: rippleRing 0.6s ease-out forwards;
+      animation: rippleExpand 0.6s ease-out forwards;
     }
 
-    /* Partículas / Confeti */
-    @keyframes particleBurst {
-      0% {
-        opacity: 1;
-        transform: translate(0, 0) scale(1) rotate(0deg);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(var(--tx), var(--ty)) scale(0.3) rotate(var(--rot));
-      }
+    /* Partículas */
+    @keyframes particleFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.25) rotate(var(--rot)); }
     }
 
     .particle {
       position: fixed;
       pointer-events: none;
-      z-index: 45;
-      animation: particleBurst 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      z-index: 55;
+      animation: particleFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Brillo giratorio detrás de Otori */
+    /* Rayos giratorios detrás del escenario */
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
     .sunburst {
-      animation: spinSlow 24s linear infinite;
+      animation: spinSlow 22s linear infinite;
     }
 
-    /* Barra de Fiebre animada */
-    @keyframes feverStripe {
+    /* Barra de Fiebre */
+    @keyframes stripeMove {
       0% { background-position: 0 0; }
       100% { background-position: 32px 0; }
     }
 
-    .fever-bar-fill {
+    .fever-stripes {
       background-image: linear-gradient(
         45deg,
-        rgba(255, 255, 255, 0.3) 25%,
+        rgba(255, 255, 255, 0.32) 25%,
         transparent 25%,
         transparent 50%,
-        rgba(255, 255, 255, 0.3) 50%,
-        rgba(255, 255, 255, 0.3) 75%,
+        rgba(255, 255, 255, 0.32) 50%,
+        rgba(255, 255, 255, 0.32) 75%,
         transparent 75%,
         transparent
       );
       background-size: 32px 32px;
-      animation: feverStripe 0.8s linear infinite;
+      animation: stripeMove 0.75s linear infinite;
     }
 
-    /* Scrollbar sutil en tienda */
+    /* Objeto Dorado / Taiyaki volador */
+    @keyframes goldenFloat {
+      0%, 100% { transform: translateY(0px) rotate(-6deg) scale(1); }
+      50% { transform: translateY(-14px) rotate(6deg) scale(1.08); }
+    }
+
+    .golden-event-btn {
+      animation: goldenFloat 1.4s ease-in-out infinite;
+    }
+
+    /* Scrollbar limpio */
     .custom-scroll::-webkit-scrollbar {
       width: 7px;
     }
     .custom-scroll::-webkit-scrollbar-track {
-      background: #fff0f6;
+      background: #fff0f7;
       border-radius: 999px;
     }
     .custom-scroll::-webkit-scrollbar-thumb {
-      background: #ffb3d4;
+      background: #ffadd2;
       border-radius: 999px;
     }
     .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: #ff7eb6;
+      background: #ff75b5;
     }
 
-    /* Toast de logros */
-    @keyframes toastSlideIn {
-      0% { transform: translateY(-20px) scale(0.9); opacity: 0; }
-      15% { transform: translateY(0) scale(1.02); opacity: 1; }
-      25% { transform: translateY(0) scale(1); opacity: 1; }
+    /* Toast de notificación */
+    @keyframes toastAnim {
+      0% { transform: translateY(-20px) scale(0.92); opacity: 0; }
+      12% { transform: translateY(0) scale(1.02); opacity: 1; }
+      20% { transform: translateY(0) scale(1); opacity: 1; }
       85% { transform: translateY(0) scale(1); opacity: 1; }
       100% { transform: translateY(-16px) scale(0.95); opacity: 0; }
     }
 
-    .toast-anim {
-      animation: toastSlideIn 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .toast-card {
+      animation: toastAnim 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Slider de volumen personalizado */
+    input[type="range"].volume-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #fbcfe8;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ec4899;
+      cursor: pointer;
+      border: 2px solid white;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
     }
   </style>
 </head>
-<body class="bg-pattern text-slate-800 flex flex-col min-h-screen">
+<body class="bg-dots text-slate-800 flex flex-col min-h-screen">
 
-  <!-- Contenedor de Notificaciones Toast (Logros) -->
-  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 items-center pointer-events-none w-full max-w-md px-4"></div>
+  <!-- Elemento de Audio Local Requerido -->
+  <audio id="bg-music" src="assets/sounds/backgroundMusic.mp3" loop preload="auto"></audio>
 
-  <!-- Barra Superior (Header) -->
-  <header class="w-full bg-white/85 backdrop-blur-md border-b-2 border-pink-200 shadow-sm sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+  <!-- Contenedor de Notificaciones Toast -->
+  <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 items-center pointer-events-none w-full max-w-md px-4"></div>
+
+  <!-- Contenedor de Eventos Especiales Flotantes (Taiyaki Dorado / Globo Wonderhoy) -->
+  <div id="golden-event-layer" class="fixed inset-0 pointer-events-none z-40 overflow-hidden"></div>
+
+  <!-- BARRA SUPERIOR (HEADER) -->
+  <header class="w-full bg-white/90 backdrop-blur-md border-b-2 border-pink-200 shadow-sm sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Logo y Título -->
       <div class="flex items-center gap-2.5">
-        <span class="text-2xl sm:text-3xl">🎪</span>
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-pink-500 to-amber-400 flex items-center justify-center text-white text-2xl shadow-sm">
+          🎪
+        </div>
         <div>
-          <h1 class="text-xl sm:text-2xl font-bold text-pink-600 tracking-tight leading-none">
-            ¡Wonderhoy! <span class="text-amber-500">Clicker</span>
+          <h1 class="text-lg sm:text-2xl font-bold text-pink-600 tracking-tight leading-none">
+            ¡Wonderhoy! <span class="text-amber-500">Showtime Tycoon</span>
           </h1>
-          <p class="text-[11px] sm:text-xs font-bold text-pink-400">Demo Interactiva • ¡Llena el mundo de sonrisas!</p>
+          <p class="text-[11px] font-bold text-pink-400 hidden sm:block">
+            ¡Haz sonreír al mundo entero junto a Otori! ✨
+          </p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <!-- Botón de Logros -->
-        <button id="btn-achievements" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs sm:text-sm border border-amber-300 transition active:scale-95 shadow-sm">
-          <span>🏆</span>
-          <span>Logros</span>
-          <span id="achievements-badge" class="bg-amber-500 text-white text-xs px-1.5 py-0.5 rounded-full">0/5</span>
+      <!-- Controles de Música, SFX y Opciones -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
+        <!-- Control de Música de Fondo -->
+        <div class="flex items-center gap-1.5 bg-pink-50 border border-pink-200 rounded-full px-2.5 py-1 shadow-2xs">
+          <button id="btn-music-toggle" type="button" title="Reproducir / Pausar música de fondo"
+            class="text-xs sm:text-sm font-extrabold text-pink-600 hover:text-pink-800 flex items-center gap-1 cursor-pointer">
+            <span id="music-icon">🎵</span>
+            <span id="music-status-text" class="hidden md:inline">Música: Off</span>
+          </button>
+          <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.35" title="Volumen de música"
+            class="volume-slider w-14 sm:w-20" />
+        </div>
+
+        <!-- Botón de Efectos de Sonido (SFX) -->
+        <button id="btn-sfx-toggle" type="button" title="Activar / Silenciar efectos de sonido"
+          class="px-2.5 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 font-bold text-xs sm:text-sm transition active:scale-95 cursor-pointer flex items-center gap-1">
+          <span id="sfx-icon">🔊</span>
+          <span class="hidden sm:inline">SFX</span>
         </button>
 
-        <!-- Botón de Sonido -->
-        <button id="btn-sound" title="Activar/Silenciar sonido" class="p-2 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-600 border border-pink-300 transition active:scale-95 shadow-sm">
-          <span id="sound-icon" class="text-base sm:text-lg leading-none">🔊</span>
-        </button>
+        <!-- Indicador Rápido de Estrellas de Sueño (Prestigio) -->
+        <div id="header-stars-pill" class="hidden items-center gap-1 px-2.5 py-1 rounded-full bg-purple-100 text-purple-700 border border-purple-300 font-extrabold text-xs sm:text-sm">
+          <span>✨</span>
+          <span id="header-stars-count">0</span>
+        </div>
 
-        <!-- Botón Reiniciar Demo -->
-        <button id="btn-reset" title="Reiniciar partida demo" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600 font-bold text-xs sm:text-sm border border-slate-200 hover:border-rose-300 transition active:scale-95">
-          🔄 Reiniciar
+        <!-- Botón de Ajustes / Guardar / Exportar -->
+        <button id="btn-settings" type="button" title="Ajustes y Guardado"
+          class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 font-bold text-xs sm:text-sm transition active:scale-95 cursor-pointer flex items-center gap-1">
+          <span>⚙️</span>
+          <span class="hidden sm:inline">Opciones</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Contenido Principal (2 Columnas en Desktop, Apilado en Móvil) -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-    <!-- COLUMNA IZQUIERDA: Escenario Interactivo de Otori -->
-    <section class="lg:col-span-5 bg-white/90 backdrop-blur-sm rounded-3xl border-2 border-pink-200 shadow-xl p-5 sm:p-6 flex flex-col items-center relative overflow-hidden">
+    <!-- ===================================================================== -->
+    <!-- COLUMNA IZQUIERDA (5 cols): ESCENARIO DE OTORI                        -->
+    <!-- ===================================================================== -->
+    <section class="lg:col-span-5 bg-white/92 backdrop-blur-sm rounded-3xl border-2 border-pink-200 shadow-xl p-4 sm:p-6 flex flex-col items-center relative overflow-hidden">
 
-      <!-- Decoración superior -->
-      <div class="w-full flex justify-between items-center text-xs font-extrabold text-pink-400 uppercase tracking-wider mb-2">
-        <span>✨ Escenario Principal</span>
-        <span id="total-fans-pill" class="bg-pink-100 text-pink-600 px-2.5 py-0.5 rounded-full">0 Fans</span>
-      </div>
-
-      <!-- Contador Principal de Monedas Wonder -->
-      <div class="text-center my-1">
-        <div class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white px-5 py-2 rounded-2xl shadow-md">
-          <span class="text-2xl sm:text-3xl">🌟</span>
-          <span id="coins-display" class="font-display text-3xl sm:text-4xl font-bold tracking-tight">0</span>
+      <!-- Encabezado del Escenario -->
+      <div class="w-full flex justify-between items-center text-xs font-extrabold text-pink-500 uppercase tracking-wider mb-2">
+        <span class="flex items-center gap-1">🌟 Wonder Stage</span>
+        <div class="flex items-center gap-1.5">
+          <span id="combo-badge" class="hidden bg-purple-100 text-purple-700 border border-purple-300 px-2 py-0.5 rounded-full">
+            Combo x1.0
+          </span>
+          <span id="total-fans-pill" class="bg-pink-100 text-pink-600 px-2.5 py-0.5 rounded-full">
+            0 Fans
+          </span>
         </div>
-        <p class="text-xs font-bold text-slate-500 mt-1.5">Monedas Wonder</p>
       </div>
 
-      <!-- Estadísticas MPS y MPC -->
-      <div class="grid grid-cols-2 gap-3 w-full my-3">
+      <!-- Marcador Principal de Monedas Sonrisa -->
+      <div class="text-center my-1 w-full">
+        <div class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-white px-6 py-2.5 rounded-2xl shadow-md max-w-full">
+          <span class="text-2xl sm:text-3xl shrink-0">🌟</span>
+          <span id="coins-display" class="font-display text-3xl sm:text-4xl font-bold tracking-tight truncate">0</span>
+        </div>
+        <div class="flex items-center justify-center gap-2 mt-1.5">
+          <p class="text-xs font-extrabold text-slate-500 uppercase tracking-wide">Monedas Sonrisa</p>
+          <span id="prestige-bonus-tag" class="hidden text-[11px] font-extrabold bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full">
+            +0% Bono Estelar
+          </span>
+        </div>
+      </div>
+
+      <!-- Tarjetas de Producción MPC y MPS -->
+      <div class="grid grid-cols-2 gap-2.5 w-full my-3">
         <div class="bg-pink-50/90 border border-pink-200 rounded-2xl p-2.5 text-center">
-          <div class="text-[11px] font-bold text-pink-500 uppercase">Por Clic (MPC)</div>
+          <div class="text-[11px] font-extrabold text-pink-500 uppercase">Por Clic (MPC)</div>
           <div id="mpc-display" class="font-display text-lg sm:text-xl font-bold text-pink-700">+1</div>
         </div>
         <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-2.5 text-center">
-          <div class="text-[11px] font-bold text-amber-600 uppercase">Por Segundo (MPS)</div>
-          <div id="mps-display" class="font-display text-lg sm:text-xl font-bold text-amber-700">0.0 /s</div>
+          <div class="text-[11px] font-extrabold text-amber-600 uppercase">Por Segundo (MPS)</div>
+          <div id="mps-display" class="font-display text-lg sm:text-xl font-bold text-amber-700">0 /s</div>
         </div>
       </div>
 
-      <!-- Barra de Fiebre Wonderhoy (Combo) -->
-      <div class="w-full bg-slate-100 rounded-2xl p-2.5 border border-pink-200 mb-4">
+      <!-- Barra de Fiebre "¡WONDERHOY!" -->
+      <div class="w-full bg-slate-50 rounded-2xl p-2.5 border border-pink-200 mb-3">
         <div class="flex justify-between items-center text-xs font-extrabold mb-1">
           <span id="fever-label" class="text-pink-600 flex items-center gap-1">
-            🔥 Entusiasmo Wonderhoy
+            🔥 Barra "¡WONDERHOY!"
           </span>
           <span id="fever-multiplier-badge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[11px]">
             Normal (x1)
           </span>
         </div>
         <div class="w-full h-3.5 bg-white rounded-full overflow-hidden border border-pink-200 p-0.5">
-          <div id="fever-bar" class="h-full rounded-full bg-gradient-to-r from-pink-400 via-rose-500 to-amber-400 transition-all duration-150" style="width: 0%;"></div>
+          <div id="fever-bar" class="h-full rounded-full bg-gradient-to-r from-pink-400 via-rose-500 to-amber-400 transition-all duration-100" style="width: 0%;"></div>
         </div>
       </div>
 
-      <!-- Área Central Clickeable con Otori.webp -->
-      <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center my-1">
-        <!-- Resplandor giratorio detrás del personaje -->
-        <div id="sunburst-bg" class="sunburst absolute inset-2 rounded-full opacity-45 pointer-events-none"
-             style="background: repeating-conic-gradient(from 0deg, #ffd6e8 0deg 15deg, transparent 15deg 30deg);">
+      <!-- Escenario Central Clickeable con Otori -->
+      <div class="relative w-60 h-60 sm:w-72 sm:h-72 flex items-center justify-center my-1">
+        <!-- Rayos de luz giratorios -->
+        <div class="sunburst absolute inset-2 rounded-full opacity-45 pointer-events-none"
+             style="background: repeating-conic-gradient(from 0deg, #ffd1e6 0deg 15deg, transparent 15deg 30deg);">
         </div>
 
-        <!-- Contenedor de ondas de clic -->
+        <!-- Ondas de clic -->
         <div id="ripple-container" class="absolute inset-0 pointer-events-none"></div>
 
-        <!-- Botón Principal de Imagen -->
-        <button id="otori-btn" type="button" aria-label="Hacer clic en Otori para ganar Monedas Wonder"
-          class="relative z-10 w-52 h-52 sm:w-60 sm:h-60 rounded-full flex items-center justify-center focus:outline-none cursor-pointer group transition-transform">
-          <div class="absolute inset-3 rounded-full bg-white/70 blur-md group-hover:bg-pink-200/70 transition"></div>
+        <!-- Botón de Otori -->
+        <button id="otori-btn" type="button" aria-label="Hacer clic en Otori"
+          class="relative z-10 w-52 h-52 sm:w-60 sm:h-60 rounded-full flex items-center justify-center focus:outline-none cursor-pointer group">
+          <div class="absolute inset-4 rounded-full bg-white/75 blur-md group-hover:bg-pink-200/75 transition"></div>
           <img
             id="otori-img"
             src="assets/img/Otori.webp"
             alt="Otori Chibi"
             draggable="false"
-            class="otori-idle relative z-10 w-48 h-48 sm:w-56 sm:h-56 object-contain drop-shadow-[0_10px_16px_rgba(255,95,162,0.35)] transition-transform duration-150 group-hover:scale-105"
-            onerror="this.onerror=null; this.src='https://placehold.co/300x300/ff9ec7/ffffff?text=Otori+Wonderhoy!';"
+            class="otori-idle relative z-10 w-48 h-48 sm:w-56 sm:h-56 object-contain drop-shadow-[0_12px_18px_rgba(255,79,154,0.38)] transition-transform duration-150 group-hover:scale-105"
           />
         </button>
       </div>
 
-      <!-- Frase motivadora / pista rápida -->
-      <p id="stage-hint" class="text-center text-xs sm:text-sm font-bold text-pink-500 bg-pink-50 px-4 py-2 rounded-2xl border border-pink-100 mt-2">
-        ¡Haz clic rápido en Otori para activar la Fiebre x2! ✨
+      <!-- Mensaje de Estado / Pista -->
+      <p id="stage-hint" class="text-center text-xs sm:text-sm font-bold text-pink-600 bg-pink-50 px-4 py-2 rounded-2xl border border-pink-100 mt-1 w-full">
+        ¡Haz clic rápido para subir el Combo y activar la Fiebre x3! ✨
       </p>
 
-      <!-- Mini Fila Visual de Fans Contratados -->
+      <!-- Público Dinámico en Vivo -->
       <div class="w-full mt-4 pt-3 border-t border-pink-100">
-        <div class="text-[11px] font-bold text-slate-400 uppercase mb-1.5 text-center">Público en el Escenario</div>
-        <div id="crowd-visual" class="min-h-[32px] flex flex-wrap justify-center items-center gap-1 text-lg sm:text-xl px-2">
-          <span class="text-xs text-slate-400 italic">Aún no hay fans... ¡contrata al primero!</span>
+        <div class="flex justify-between items-center text-[11px] font-extrabold text-slate-400 uppercase mb-1.5 px-1">
+          <span>Público en el Escenario</span>
+          <span id="crowd-cheer-status" class="text-pink-400">Esperando espectáculo</span>
+        </div>
+        <div id="crowd-visual" class="min-h-[38px] bg-pink-50/50 rounded-2xl p-2 flex flex-wrap justify-center items-center gap-1.5 text-lg sm:text-xl border border-pink-100">
+          <span class="text-xs text-slate-400 italic">Contrata fans a la derecha para llenar el escenario</span>
         </div>
       </div>
     </section>
 
-    <!-- COLUMNA DERECHA: Tienda de Mejoras y Contratación -->
-    <section class="lg:col-span-7 bg-white/90 backdrop-blur-sm rounded-3xl border-2 border-pink-200 shadow-xl p-5 sm:p-6 flex flex-col">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b-2 border-pink-100">
+    <!-- ===================================================================== -->
+    <!-- COLUMNA DERECHA (7 cols): PANEL DE GESTIÓN Y TIENDA                   -->
+    <!-- ===================================================================== -->
+    <section class="lg:col-span-7 bg-white/92 backdrop-blur-sm rounded-3xl border-2 border-pink-200 shadow-xl p-4 sm:p-6 flex flex-col">
+
+      <!-- Navegación por Pestañas -->
+      <div class="grid grid-cols-4 gap-1.5 sm:gap-2 bg-pink-50 p-1.5 rounded-2xl border border-pink-200 mb-4">
+        <button type="button" data-tab="fans"
+          class="tab-btn py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 bg-pink-500 text-white shadow-sm cursor-pointer">
+          <span>🙌</span>
+          <span>Fans</span>
+        </button>
+        <button type="button" data-tab="upgrades"
+          class="tab-btn py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-pink-700 hover:bg-pink-100 cursor-pointer relative">
+          <span>⚡</span>
+          <span>Mejoras</span>
+          <span id="upgrades-available-dot" class="hidden w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+        </button>
+        <button type="button" data-tab="prestige"
+          class="tab-btn py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-purple-700 hover:bg-purple-100 cursor-pointer">
+          <span>✨</span>
+          <span>Gira</span>
+        </button>
+        <button type="button" data-tab="achievements"
+          class="tab-btn py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-amber-700 hover:bg-amber-100 cursor-pointer">
+          <span>🏆</span>
+          <span>Logros</span>
+        </button>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- PESTAÑA 1: FANS Y ESPECTÁCULO (GENERADORES PASIVOS)                 -->
+      <!-- =================================================================== -->
+      <div id="tab-panel-fans" class="tab-panel flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-pink-100">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-pink-600">Contratación de Fans y Show</h2>
+            <p class="text-xs text-slate-500 font-semibold">Generan Monedas Sonrisa automáticamente cada segundo</p>
+          </div>
+
+          <!-- Selector de Cantidad de Compra (x1, x10, MAX) -->
+          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <span class="text-[11px] font-extrabold text-slate-400 px-1.5">Comprar:</span>
+            <button type="button" data-buy-mult="1"
+              class="buy-mult-btn px-2.5 py-1 rounded-lg text-xs font-extrabold bg-pink-500 text-white shadow-2xs cursor-pointer">
+              x1
+            </button>
+            <button type="button" data-buy-mult="10"
+              class="buy-mult-btn px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-600 hover:bg-white cursor-pointer">
+              x10
+            </button>
+            <button type="button" data-buy-mult="max"
+              class="buy-mult-btn px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-600 hover:bg-white cursor-pointer">
+              MAX
+            </button>
+          </div>
+        </div>
+
+        <div id="generators-list" class="flex flex-col gap-2.5 max-h-[64vh] overflow-y-auto pr-1 custom-scroll">
+          <!-- Renderizado dinámico por JS -->
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- PESTAÑA 2: MEJORAS DE EQUIPO Y HABILIDADES                          -->
+      <!-- =================================================================== -->
+      <div id="tab-panel-upgrades" class="tab-panel hidden flex-col">
+        <div class="pb-3 mb-3 border-b border-pink-100">
+          <h2 class="text-lg sm:text-xl font-bold text-pink-600">Mejoras de Equipo y Coreografía</h2>
+          <p class="text-xs text-slate-500 font-semibold">Potenciadores permanentes para tus clics y tus fans</p>
+        </div>
+
+        <div id="upgrades-list" class="flex flex-col gap-2.5 max-h-[64vh] overflow-y-auto pr-1 custom-scroll">
+          <!-- Renderizado dinámico por JS -->
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- PESTAÑA 3: GRAN GIRA WONDERHOY (PRESTIGIO / REBIRTH)                -->
+      <!-- =================================================================== -->
+      <div id="tab-panel-prestige" class="tab-panel hidden flex-col gap-4 max-h-[70vh] overflow-y-auto pr-1 custom-scroll">
+        <div class="bg-gradient-to-br from-purple-600 via-pink-500 to-amber-500 text-white rounded-3xl p-5 shadow-md">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-3xl sm:text-4xl">🌍</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold leading-tight">Gran Gira Mundial Wonderhoy</h2>
+              <p class="text-xs sm:text-sm text-white/90 font-semibold">
+                Reinicia tu espectáculo actual para ganar <strong>Estrellas de Sueño ✨</strong> permanentes.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 bg-white/15 backdrop-blur-xs rounded-2xl p-3 my-3 border border-white/25">
+            <div>
+              <div class="text-[11px] uppercase font-bold text-white/80">Estrellas Actuales</div>
+              <div id="prestige-current-stars" class="font-display text-2xl font-bold">0 ✨</div>
+              <div id="prestige-current-bonus" class="text-xs text-amber-200 font-bold">Bono activo: +0%</div>
+            </div>
+            <div>
+              <div class="text-[11px] uppercase font-bold text-white/80">Al hacer Gira ahora</div>
+              <div id="prestige-claimable-stars" class="font-display text-2xl font-bold text-amber-200">+0 ✨</div>
+              <div id="prestige-next-req" class="text-[11px] text-white/90 font-semibold">Siguiente en: 50,000 🌟</div>
+            </div>
+          </div>
+
+          <button id="btn-do-prestige" type="button" disabled
+            class="w-full py-3 rounded-2xl font-display font-bold text-base sm:text-lg transition shadow-md bg-white/30 text-white/70 cursor-not-allowed">
+            Necesitas al menos 50,000 Monedas históricas
+          </button>
+        </div>
+
+        <!-- Mejoras Celestiales Permanentes -->
         <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-pink-600 flex items-center gap-2">
-            <span>🛍️</span> Tienda de Mejoras y Fans
-          </h2>
-          <p class="text-xs sm:text-sm font-semibold text-slate-500">
-            Contrata fans y prepara espectáculos para ganar monedas automáticamente
-          </p>
+          <h3 class="font-display font-bold text-purple-700 text-base sm:text-lg mb-2 flex items-center gap-1.5">
+            <span>🌠</span> Mejoras Celestiales (Se conservan entre giras)
+          </h3>
+          <div id="heavenly-upgrades-list" class="flex flex-col gap-2.5">
+            <!-- Renderizado dinámico -->
+          </div>
         </div>
-        <span class="text-xs font-extrabold bg-amber-100 text-amber-700 px-3 py-1 rounded-full border border-amber-300">
-          Meta Demo: 25,000 🌟
-        </span>
       </div>
 
-      <!-- Lista de Mejoras (Generada dinámicamente por JS) -->
-      <div id="upgrades-list" class="flex flex-col gap-3 max-h-[68vh] overflow-y-auto pr-1 custom-scroll">
-        <!-- Tarjetas de mejora aquí -->
+      <!-- =================================================================== -->
+      <!-- PESTAÑA 4: LOGROS Y ESTADÍSTICAS                                    -->
+      <!-- =================================================================== -->
+      <div id="tab-panel-achievements" class="tab-panel hidden flex-col gap-4 max-h-[70vh] overflow-y-auto pr-1 custom-scroll">
+        <!-- Resumen de Estadísticas -->
+        <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4">
+          <h3 class="font-display font-bold text-amber-800 text-base mb-2.5 flex items-center gap-1.5">
+            <span>📊</span> Estadísticas del Show
+          </h3>
+          <div id="stats-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+            <!-- Estadísticas dinámicas -->
+          </div>
+        </div>
+
+        <!-- Grid de Logros -->
+        <div>
+          <div class="flex justify-between items-center mb-2">
+            <h3 class="font-display font-bold text-pink-600 text-base flex items-center gap-1.5">
+              <span>🏆</span> Medallas y Logros
+            </h3>
+            <span id="achievements-counter-text" class="text-xs font-extrabold bg-pink-100 text-pink-700 px-2.5 py-0.5 rounded-full">
+              0 / 12
+            </span>
+          </div>
+          <div id="achievements-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Logros dinámicos -->
+          </div>
+        </div>
       </div>
+
     </section>
-
   </main>
 
-  <!-- Modal de Logros y Progreso de la Demo -->
-  <div id="achievements-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border-2 border-pink-300 shadow-2xl max-w-md w-full p-6 relative animate-[toastSlideIn_0.25s_ease-out]">
+  <!-- MODAL DE AJUSTES / GUARDADO / EXPORTAR -->
+  <div id="settings-modal" class="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-2 border-pink-300 shadow-2xl max-w-md w-full p-6">
       <div class="flex justify-between items-center mb-4">
         <h3 class="font-display text-2xl font-bold text-pink-600 flex items-center gap-2">
-          <span>🏆</span> Logros de la Demo
+          <span>⚙️</span> Opciones del Juego
         </h3>
-        <button id="close-achievements" class="w-8 h-8 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-600 font-bold flex items-center justify-center">
+        <button id="close-settings" type="button" class="w-8 h-8 rounded-full bg-pink-100 hover:bg-pink-200 text-pink-600 font-bold cursor-pointer">
           ✕
         </button>
       </div>
-      <div id="achievements-list" class="flex flex-col gap-2.5 max-h-80 overflow-y-auto pr-1 custom-scroll">
-        <!-- Lista de logros -->
-      </div>
-      <div class="mt-5 text-center">
-        <button id="close-achievements-btn" class="w-full py-2.5 rounded-2xl bg-pink-500 hover:bg-pink-600 text-white font-bold shadow-md transition">
-          ¡Seguir jugando!
+
+      <div class="flex flex-col gap-3">
+        <button id="btn-manual-save" type="button"
+          class="w-full py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow-sm transition cursor-pointer">
+          💾 Guardar Partida Ahora
         </button>
+
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
+          <label class="block text-xs font-extrabold text-slate-600 uppercase mb-1">
+            Exportar / Importar Código de Guardado
+          </label>
+          <textarea id="save-code-box" rows="3" placeholder="Pega aquí tu código de guardado o pulsa Exportar..."
+            class="w-full text-xs p-2 rounded-xl border border-slate-300 bg-white font-mono focus:outline-none focus:border-pink-400"></textarea>
+          <div class="grid grid-cols-2 gap-2 mt-2">
+            <button id="btn-export-save" type="button"
+              class="py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold text-xs cursor-pointer">
+              📤 Exportar Código
+            </button>
+            <button id="btn-import-save" type="button"
+              class="py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs cursor-pointer">
+              📥 Importar Código
+            </button>
+          </div>
+        </div>
+
+        <hr class="border-slate-200 my-1" />
+
+        <div id="reset-confirm-box" class="bg-rose-50 p-3 rounded-2xl border border-rose-200 text-center">
+          <p class="text-xs text-rose-700 font-bold mb-2">¿Quieres borrar todo tu progreso y empezar desde cero?</p>
+          <button id="btn-reset-all" type="button"
+            class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs shadow-xs cursor-pointer">
+            🗑️ Reiniciar Todo el Progreso
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal de Confirmación de Reinicio (Sin usar confirm() nativo) -->
-  <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl border-2 border-rose-300 shadow-2xl max-w-sm w-full p-6 text-center">
-      <div class="text-4xl mb-2">🔄</div>
-      <h3 class="font-display text-xl font-bold text-slate-800 mb-1">¿Reiniciar la Demo?</h3>
-      <p class="text-sm text-slate-600 mb-5">Volverás a 0 Monedas Wonder y perderás tus fans contratados actuales.</p>
+  <!-- MODAL DE CONFIRMACIÓN DE PRESTIGIO -->
+  <div id="prestige-modal" class="fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-2 border-purple-300 shadow-2xl max-w-sm w-full p-6 text-center">
+      <div class="text-5xl mb-2">✨🌍✨</div>
+      <h3 class="font-display text-2xl font-bold text-purple-700 mb-1">¿Iniciar Gran Gira?</h3>
+      <p class="text-sm text-slate-600 mb-4">
+        Reiniciarás tus Monedas Sonrisa, Fans y Mejoras normales, pero ganarás
+        <strong id="modal-prestige-gain" class="text-purple-600">+0 Estrellas de Sueño ✨</strong>
+        que aumentarán permanentemente toda tu producción.
+      </p>
       <div class="flex gap-3">
-        <button id="cancel-reset" class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">
+        <button id="cancel-prestige" type="button"
+          class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer">
           Cancelar
         </button>
-        <button id="confirm-reset" class="flex-1 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold shadow-md transition">
-          Sí, reiniciar
+        <button id="confirm-prestige" type="button"
+          class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-500 text-white font-bold shadow-md cursor-pointer">
+          ¡Vamos allá!
         </button>
       </div>
     </div>
@@ -390,165 +614,415 @@
   <script>
     /**
      * ============================================================================
-     * ¡WONDERHOY! CLICKER - LÓGICA PRINCIPAL DEL JUEGO (DEMO)
+     * ¡WONDERHOY! SHOWTIME TYCOON - MOTOR COMPLETO DEL JUEGO
      * ============================================================================
      */
 
-    // --- 1. CONFIGURACIÓN DE MEJORAS (ESCALABILIDAD PEQUEÑA Y EQUILIBRADA) ---
-    const UPGRADE_DEFINITIONS = [
-      {
-        id: 'megaphone',
-        name: 'Megáfono "¡Wonderhoy!"',
-        icon: '📣',
-        type: 'click',
-        power: 1,
-        baseCost: 15,
-        costMultiplier: 1.20,
-        description: 'Aumenta +1 moneda por cada clic en Otori.',
-        crowdEmoji: null
-      },
+    // --- 1. CONFIGURACIÓN DE GENERADORES PASIVOS (8 NIVELES) ---
+    const GENERATORS = [
       {
         id: 'fan',
         name: 'Fan Entusiasta',
         icon: '🙌',
-        type: 'passive',
-        power: 1,
-        baseCost: 25,
-        costMultiplier: 1.18,
-        description: 'Anima sin parar con varitas luminosas (+1 MPS).',
+        baseCost: 15,
+        costMult: 1.15,
+        baseMps: 1,
+        desc: 'Agita varitas luminosas rosas con toda su energía.',
         crowdEmoji: '🙌'
       },
       {
-        id: 'fanclub',
-        name: 'Club de Fans Local',
-        icon: '💖',
-        type: 'passive',
-        power: 6,
-        baseCost: 120,
-        costMultiplier: 1.19,
-        description: 'Organiza coreografías y cánticos alegres (+6 MPS).',
-        crowdEmoji: '💃'
-      },
-      {
-        id: 'candycart',
-        name: 'Carrito de Dulces y Globos',
-        icon: '🍭',
-        type: 'passive',
-        power: 28,
-        baseCost: 600,
-        costMultiplier: 1.20,
-        description: 'Vende mercancía colorida en el parque (+28 MPS).',
+        id: 'balloon_vendor',
+        name: 'Vendedor de Globos',
+        icon: '🎈',
+        baseCost: 110,
+        costMult: 1.15,
+        baseMps: 6,
+        desc: 'Reparte globos coloridos en la entrada del parque.',
         crowdEmoji: '🎈'
       },
       {
-        id: 'wonderstage',
-        name: 'Escenario Wonder Stage',
-        icon: '🎪',
-        type: 'passive',
-        power: 120,
-        baseCost: 2500,
-        costMultiplier: 1.21,
-        description: 'Espectáculo musical en vivo lleno de acrobacias (+120 MPS).',
-        crowdEmoji: '🎶'
+        id: 'acrobat',
+        name: 'Acróbata del Parque',
+        icon: '🤸',
+        baseCost: 750,
+        costMult: 1.15,
+        baseMps: 32,
+        desc: 'Realiza saltos mortales al grito de "¡Wonderhoy!".',
+        crowdEmoji: '🤸'
       },
       {
-        id: 'worldfestival',
-        name: 'Festival Mundial de Sonrisas',
+        id: 'parade_band',
+        name: 'Banda de Desfile',
+        icon: '🎺',
+        baseCost: 4800,
+        costMult: 1.15,
+        baseMps: 165,
+        desc: 'Toca melodías alegres que atraen multitudes.',
+        crowdEmoji: '🎺'
+      },
+      {
+        id: 'mobile_stage',
+        name: 'Escenario Móvil',
+        icon: '🚐',
+        baseCost: 30000,
+        costMult: 1.15,
+        baseMps: 850,
+        desc: 'Lleva espectáculos sorpresa por toda la ciudad.',
+        crowdEmoji: '🎤'
+      },
+      {
+        id: 'wonder_circus',
+        name: 'Circo Wonderhoy',
+        icon: '🎪',
+        baseCost: 190000,
+        costMult: 1.15,
+        baseMps: 4400,
+        desc: 'Una carpa gigante repleta de luces, magia y risas.',
+        crowdEmoji: '🎪'
+      },
+      {
+        id: 'star_themepark',
+        name: 'Parque Temático Estelar',
         icon: '🎡',
-        type: 'passive',
-        power: 550,
-        baseCost: 10000,
-        costMultiplier: 1.22,
-        description: '¡El evento definitivo de la demo! Dispara las monedas (+550 MPS).',
-        crowdEmoji: '👑'
+        baseCost: 1250000,
+        costMult: 1.15,
+        baseMps: 23000,
+        desc: 'Montañas rusas y norias iluminadas con sonrisas.',
+        crowdEmoji: '🎡'
+      },
+      {
+        id: 'intergalactic_fest',
+        name: 'Festival Intergaláctico',
+        icon: '🚀',
+        baseCost: 8500000,
+        costMult: 1.15,
+        baseMps: 125000,
+        desc: '¡Hasta las estrellas bailan al ritmo de Otori!',
+        crowdEmoji: '🌟'
       }
     ];
 
-    // --- 2. DEFINICIÓN DE LOGROS RÁPIDOS DE LA DEMO ---
-    const ACHIEVEMENT_DEFINITIONS = [
+    // --- 2. MEJORAS DE EQUIPO Y HABILIDADES (DE UN SOLO USO) ---
+    const UPGRADES = [
       {
-        id: 'first_click',
-        title: '¡Primer "¡Wonderhoy!"',
-        desc: 'Haz tu primer clic en Otori.',
-        icon: '✨',
-        check: (s) => s.totalClicks >= 1
+        id: 'upg_click_1',
+        name: 'Megáfono Estéreo',
+        icon: '📣',
+        cost: 50,
+        desc: 'Duplica el poder de tus clics (x2 MPC).',
+        type: 'click_mult',
+        mult: 2,
+        req: () => true
       },
       {
-        id: 'ten_fans',
-        title: 'Club en Crecimiento',
-        desc: 'Contrata 10 generadores/fans en total.',
-        icon: '🙌',
-        check: (s) => getTotalGenerators(s) >= 10
+        id: 'upg_fan_1',
+        name: 'Varitas Luminosas Pro',
+        icon: '🪄',
+        cost: 150,
+        desc: 'Los Fans Entusiastas producen el doble (x2).',
+        type: 'gen_mult',
+        target: 'fan',
+        mult: 2,
+        req: (s) => (s.generators.fan || 0) >= 5
       },
       {
-        id: 'fever_mode',
-        title: '¡Fiebre al Máximo!',
-        desc: 'Activa el modo Fiebre Wonderhoy x2.',
-        icon: '🔥',
-        check: (s) => s.feverTriggered >= 1
+        id: 'upg_click_2',
+        name: 'Traje de Escenario Brillante',
+        icon: '👗',
+        cost: 600,
+        desc: 'Duplica el poder de tus clics (x2 MPC) y añade +3% prob. de Crítico.',
+        type: 'click_mult_crit',
+        mult: 2,
+        critBonus: 0.03,
+        req: (s) => s.totalClicks >= 35
       },
       {
-        id: 'thousand_coins',
-        title: 'Estrella Emergente',
-        desc: 'Acumula 1,000 Monedas Wonder en total.',
-        icon: '🌟',
-        check: (s) => s.totalCoinsEarned >= 1000
+        id: 'upg_balloon_1',
+        name: 'Helio de Arcoíris',
+        icon: '🌈',
+        cost: 1100,
+        desc: 'Los Vendedores de Globos producen el doble (x2).',
+        type: 'gen_mult',
+        target: 'balloon_vendor',
+        mult: 2,
+        req: (s) => (s.generators.balloon_vendor || 0) >= 5
       },
       {
-        id: 'demo_complete',
-        title: '¡Final de la Demo!',
-        desc: 'Alcanza 25,000 Monedas Wonder. ¡Gracias por jugar!',
-        icon: '🏆',
-        check: (s) => s.totalCoinsEarned >= 25000
+        id: 'upg_click_mps_1',
+        name: 'Coreografía Sincronizada',
+        icon: '💃',
+        cost: 3500,
+        desc: 'Cada clic suma además un +5% de tu MPS actual.',
+        type: 'click_add_mps',
+        pct: 0.05,
+        req: (s) => getTotalGenerators(s) >= 20
+      },
+      {
+        id: 'upg_acrobat_1',
+        name: 'Trampolín Supersónico',
+        icon: '🦘',
+        cost: 7500,
+        desc: 'Los Acróbatas del Parque producen el doble (x2).',
+        type: 'gen_mult',
+        target: 'acrobat',
+        mult: 2,
+        req: (s) => (s.generators.acrobat || 0) >= 5
+      },
+      {
+        id: 'upg_band_1',
+        name: 'Trompetas Doradas',
+        icon: '🎷',
+        cost: 45000,
+        desc: 'La Banda de Desfile produce el doble (x2).',
+        type: 'gen_mult',
+        target: 'parade_band',
+        mult: 2,
+        req: (s) => (s.generators.parade_band || 0) >= 5
+      },
+      {
+        id: 'upg_confetti_cannon',
+        name: 'Cañón de Confeti Infinito',
+        icon: '🎉',
+        cost: 120000,
+        desc: 'Duplica el poder de clic (x2) y +5% prob. de ¡Súper Wonderhoy! Crítico.',
+        type: 'click_mult_crit',
+        mult: 2,
+        critBonus: 0.05,
+        req: (s) => s.totalClicks >= 150
+      },
+      {
+        id: 'upg_stage_1',
+        name: 'Altavoces Holográficos',
+        icon: '🔊',
+        cost: 280000,
+        desc: 'El Escenario Móvil produce el doble (x2).',
+        type: 'gen_mult',
+        target: 'mobile_stage',
+        mult: 2,
+        req: (s) => (s.generators.mobile_stage || 0) >= 5
+      },
+      {
+        id: 'upg_circus_1',
+        name: 'Fuegos Artificiales Diurnos',
+        icon: '🎆',
+        cost: 1600000,
+        desc: 'El Circo Wonderhoy produce el doble (x2).',
+        type: 'gen_mult',
+        target: 'wonder_circus',
+        mult: 2,
+        req: (s) => (s.generators.wonder_circus || 0) >= 5
+      },
+      {
+        id: 'upg_global_1',
+        name: 'Sonrisa Contagiosa Mundial',
+        icon: '💖',
+        cost: 5000000,
+        desc: 'Multiplica TODA la producción global por x2.',
+        type: 'global_mult',
+        mult: 2,
+        req: (s) => getTotalGenerators(s) >= 100
       }
+    ];
+
+    // --- 3. MEJORAS CELESTIALES (COMPRADAS CON ESTRELLAS DE SUEÑO) ---
+    const HEAVENLY_UPGRADES = [
+      {
+        id: 'heav_start_coins',
+        name: 'Bienvenida Estelar',
+        icon: '🎁',
+        cost: 2,
+        desc: 'Empieza cada nueva Gira con 1,000 Monedas Sonrisa.'
+      },
+      {
+        id: 'heav_golden_freq',
+        name: 'Imán de Taiyakis Dorados',
+        icon: '🐟',
+        cost: 4,
+        desc: 'Los eventos especiales aparecen un 40% más seguido y dan +50% recompensa.'
+      },
+      {
+        id: 'heav_fever_time',
+        name: 'Fiebre Eterna',
+        icon: '🔥',
+        cost: 6,
+        desc: 'La Fiebre "¡WONDERHOY!" dura 14 segundos en lugar de 9.'
+      },
+      {
+        id: 'heav_crit_power',
+        name: '¡Ultra Wonderhoy! x10',
+        icon: '💥',
+        cost: 10,
+        desc: 'Los golpes críticos multiplican el clic por x10 en lugar de x5.'
+      }
+    ];
+
+    // --- 4. LOGROS (12 MEDALLAS) ---
+    const ACHIEVEMENTS = [
+      { id: 'a_click1', title: '¡Primer "¡Wonderhoy!"', icon: '✨', desc: 'Haz tu primer clic en Otori.', check: s => s.totalClicks >= 1 },
+      { id: 'a_click100', title: 'Entusiasmo Inagotable', icon: '👆', desc: 'Realiza 100 clics.', check: s => s.totalClicks >= 100 },
+      { id: 'a_click500', title: 'Dedos Supersónicos', icon: '⚡', desc: 'Realiza 500 clics.', check: s => s.totalClicks >= 500 },
+      { id: 'a_fans1', title: 'Primer Admirador', icon: '🙌', desc: 'Contrata tu primer fan.', check: s => getTotalGenerators(s) >= 1 },
+      { id: 'a_fans50', title: 'Multitud Alegre', icon: '🎊', desc: 'Contrata 50 miembros de espectáculo.', check: s => getTotalGenerators(s) >= 50 },
+      { id: 'a_fans150', title: 'Estadio Lleno', icon: '🏟️', desc: 'Contrata 150 miembros de espectáculo.', check: s => getTotalGenerators(s) >= 150 },
+      { id: 'a_fever1', title: '¡Modo Fiebre!', icon: '🔥', desc: 'Activa la Fiebre "¡WONDERHOY!" x3.', check: s => s.feversTriggered >= 1 },
+      { id: 'a_crit10', title: '¡Súper Wonderhoy!', icon: '🌟', desc: 'Acierta 10 clics críticos.', check: s => s.critsHit >= 10 },
+      { id: 'a_golden1', title: '¡Qué Rico Taiyaki!', icon: '🐟', desc: 'Atrapa un objeto especial dorado en pantalla.', check: s => s.goldenCaught >= 1 },
+      { id: 'a_coins10k', title: 'Pequeña Estrella', icon: '💫', desc: 'Acumula 10,000 Monedas históricas.', check: s => s.lifetimeCoins >= 10000 },
+      { id: 'a_coins1m', title: 'Sensación Nacional', icon: '👑', desc: 'Acumula 1,000,000 Monedas históricas.', check: s => s.lifetimeCoins >= 1000000 },
+      { id: 'a_prestige1', title: '¡De Gira Mundial!', icon: '🌍', desc: 'Completa tu primera Gran Gira Mundial.', check: s => s.prestigesDone >= 1 }
     ];
 
     const CLICK_PHRASES = [
       '¡Wonderhoy!',
-      '¡Yay! ✨',
       '¡Wahaha!',
-      '¡Brilla!',
+      '¡Yay! ✨',
       '¡Sonríe! 💖',
-      '¡Genial!'
+      '¡Brilla!',
+      '¡Genial! 🎪'
     ];
 
-    // --- 3. ESTADO DEL JUEGO ---
-    let state = createDefaultState();
-
-    function createDefaultState() {
-      const levels = {};
-      UPGRADE_DEFINITIONS.forEach(u => { levels[u.id] = 0; });
+    // --- 5. ESTADO GLOBAL DEL JUEGO ---
+    function createInitialState() {
+      const gens = {};
+      GENERATORS.forEach(g => { gens[g.id] = 0; });
       return {
         coins: 0,
-        totalCoinsEarned: 0,
+        runCoins: 0,          // Monedas ganadas en la gira actual
+        lifetimeCoins: 0,     // Monedas ganadas en toda la historia
         totalClicks: 0,
-        levels: levels,
+        critsHit: 0,
+        feversTriggered: 0,
+        goldenCaught: 0,
+        prestigesDone: 0,
+        playTimeSeconds: 0,
+        dreamStars: 0,        // Moneda de Prestigio
+        generators: gens,
+        purchasedUpgrades: [],
+        heavenlyUpgrades: [],
         unlockedAchievements: [],
-        feverEnergy: 0,       // 0 a 100
-        isFever: false,
-        feverTimeLeft: 0,     // segundos restantes
-        feverTriggered: 0,
-        soundEnabled: true
+        sfxEnabled: true,
+        musicVolume: 0.35
       };
     }
 
-    // --- 4. SINTETIZADOR DE AUDIO (WEB AUDIO API) ---
-    let audioCtx = null;
+    let state = createInitialState();
+    let buyMultiplier = 1; // 1, 10, 'max'
+    let activeTab = 'fans';
 
-    function initAudio() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) audioCtx = new AudioContext();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
+    // Variables dinámicas de sesión (no hace falta guardarlas)
+    let comboCount = 0;
+    let comboTimer = 0;
+    let feverEnergy = 0;
+    let isFever = false;
+    let feverTimeLeft = 0;
+    let goldenFrenzyTimeLeft = 0; // Frenesí extra por evento dorado
+    let nextGoldenSpawnTimer = 28; // Segundos hasta próximo evento dorado
+
+    // --- 6. GESTIÓN DE IMAGEN LOCAL CON FALLBACK ELEGANTE ---
+    const otoriImg = document.getElementById('otori-img');
+    otoriImg.addEventListener('error', function handleImgError() {
+      // Si en vista previa aislada no existe assets/img/Otori.webp, usamos un avatar SVG kawaii
+      // sin modificar el atributo src original en el código fuente.
+      const svgFallback = `data:image/svg+xml;utf8,${encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+          <defs>
+            <radialGradient id="bg" cx="50%" cy="45%" r="50%">
+              <stop offset="0%" stop-color="#ffe4f2"/>
+              <stop offset="100%" stop-color="#ff9ec7"/>
+            </radialGradient>
+          </defs>
+          <circle cx="120" cy="120" r="110" fill="url(#bg)" stroke="#ff4f9a" stroke-width="6"/>
+          <!-- Pelo rosa chibi -->
+          <path d="M52 125 C45 65, 195 65, 188 125 C195 145, 175 160, 165 148 L165 110 L75 110 L75 148 C65 160, 45 145, 52 125 Z" fill="#ff7eb6"/>
+          <!-- Cara -->
+          <circle cx="120" cy="128" r="46" fill="#fff5ee"/>
+          <!-- Flequillo -->
+          <path d="M74 115 Q95 85 120 112 Q145 85 166 115 Q145 70 120 72 Q95 70 74 115 Z" fill="#ff7eb6"/>
+          <!-- Ojos brillantes -->
+          <ellipse cx="101" cy="128" rx="8" ry="10" fill="#d92b75"/>
+          <circle cx="99" cy="124" r="3" fill="#ffffff"/>
+          <ellipse cx="139" cy="128" rx="8" ry="10" fill="#d92b75"/>
+          <circle cx="137" cy="124" r="3" fill="#ffffff"/>
+          <!-- Mejillas -->
+          <ellipse cx="89" cy="139" rx="7" ry="4" fill="#ff9ec7" opacity="0.75"/>
+          <ellipse cx="151" cy="139" rx="7" ry="4" fill="#ff9ec7" opacity="0.75"/>
+          <!-- Sonrisa Wonderhoy -->
+          <path d="M108 143 Q120 158 132 143 Z" fill="#ff4f9a"/>
+          <text x="120" y="202" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="18" fill="#d92b75">¡WONDERHOY!</text>
+        </svg>
+      `)}`;
+      otoriImg.removeEventListener('error', handleImgError);
+      otoriImg.src = svgFallback;
+    });
+
+    // --- 7. GESTIÓN DE MÚSICA DE FONDO LOCAL Y EFECTOS DE SONIDO ---
+    const bgMusic = document.getElementById('bg-music');
+    const btnMusicToggle = document.getElementById('btn-music-toggle');
+    const musicIcon = document.getElementById('music-icon');
+    const musicStatusText = document.getElementById('music-status-text');
+    const musicVolumeSlider = document.getElementById('music-volume');
+    let musicUserPaused = false;
+    let musicAvailable = true;
+
+    bgMusic.addEventListener('error', () => {
+      musicAvailable = false;
+      musicStatusText.textContent = 'Música (Local)';
+    });
+
+    function updateMusicUI() {
+      const playing = !bgMusic.paused && musicAvailable;
+      musicIcon.textContent = playing ? '🎶' : '🎵';
+      musicStatusText.textContent = playing ? 'Música: On' : 'Música: Off';
+    }
+
+    function tryStartBackgroundMusic() {
+      if (!musicAvailable || musicUserPaused || !bgMusic.paused) return;
+      bgMusic.volume = state.musicVolume;
+      const playPromise = bgMusic.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          updateMusicUI();
+        }).catch(() => {
+          // El navegador aún requiere interacción directa o no encontró el archivo
+          updateMusicUI();
+        });
       }
     }
 
-    function playSound(type) {
-      if (!state.soundEnabled) return;
-      initAudio();
+    btnMusicToggle.addEventListener('click', () => {
+      if (!musicAvailable) {
+        showToast('🎵 Archivo Local', 'Coloca backgroundMusic.mp3 en assets/sounds/ para escucharla.', 'pink');
+        return;
+      }
+      if (bgMusic.paused) {
+        musicUserPaused = false;
+        bgMusic.volume = state.musicVolume;
+        bgMusic.play().then(updateMusicUI).catch(() => {});
+      } else {
+        musicUserPaused = true;
+        bgMusic.pause();
+        updateMusicUI();
+      }
+    });
+
+    musicVolumeSlider.addEventListener('input', (e) => {
+      state.musicVolume = parseFloat(e.target.value);
+      bgMusic.volume = state.musicVolume;
+      if (state.musicVolume > 0 && bgMusic.paused && !musicUserPaused) {
+        tryStartBackgroundMusic();
+      }
+    });
+
+    // Web Audio API para efectos SFX ligeros
+    let audioCtx = null;
+    function playSfx(type) {
+      if (!state.sfxEnabled) return;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
       if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
 
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
@@ -557,375 +1031,323 @@
       gain.connect(audioCtx.destination);
 
       if (type === 'click') {
-        // Pop alegre ascendente
         osc.type = 'sine';
-        const baseFreq = state.isFever ? 620 : 520;
-        const randomPitch = baseFreq + Math.random() * 140;
-        osc.frequency.setValueAtTime(randomPitch, now);
-        osc.frequency.exponentialRampToValueAtTime(randomPitch * 1.45, now + 0.09);
-
-        gain.gain.setValueAtTime(0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-
+        const base = isFever ? 640 : 500 + Math.min(comboCount * 4, 220);
+        osc.frequency.setValueAtTime(base, now);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.4, now + 0.08);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
         osc.start(now);
-        osc.stop(now + 0.095);
-      } else if (type === 'buy') {
-        // Campanilla doble de compra
+        osc.stop(now + 0.09);
+      } else if (type === 'crit') {
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(587.33, now);       // D5
-        osc.frequency.setValueAtTime(880, now + 0.07);   // A5
-
+        osc.frequency.setValueAtTime(784, now);
+        osc.frequency.setValueAtTime(1046.5, now + 0.06);
         gain.gain.setValueAtTime(0.16, now);
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-
         osc.start(now);
         osc.stop(now + 0.23);
-      } else if (type === 'fever') {
-        // Fanfarria rápida
+      } else if (type === 'buy') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(587.33, now);
+        osc.frequency.setValueAtTime(880, now + 0.06);
+        gain.gain.setValueAtTime(0.13, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      } else if (type === 'fever' || type === 'golden') {
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(523.25, now);
-        osc.frequency.setValueAtTime(659.25, now + 0.08);
-        osc.frequency.setValueAtTime(783.99, now + 0.16);
-        osc.frequency.setValueAtTime(1046.5, now + 0.24);
-
-        gain.gain.setValueAtTime(0.18, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-
+        osc.frequency.setValueAtTime(659.25, now + 0.07);
+        osc.frequency.setValueAtTime(783.99, now + 0.14);
+        osc.frequency.setValueAtTime(1046.5, now + 0.21);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
         osc.start(now);
-        osc.stop(now + 0.46);
+        osc.stop(now + 0.43);
       }
     }
 
-    // --- 5. CÁLCULOS DE ECONOMÍA ---
-    function getUpgradeCost(upgrade) {
-      const lvl = state.levels[upgrade.id] || 0;
-      return Math.floor(upgrade.baseCost * Math.pow(upgrade.costMultiplier, lvl));
+    // --- 8. CÁLCULOS DE ECONOMÍA Y MULTIPLICADORES ---
+    function hasUpgrade(id) {
+      return state.purchasedUpgrades.includes(id);
     }
 
-    function getBaseMPC() {
-      const megaLvl = state.levels['megaphone'] || 0;
-      return 1 + megaLvl * 1;
-    }
-
-    function getBaseMPS() {
-      let mps = 0;
-      UPGRADE_DEFINITIONS.forEach(u => {
-        if (u.type === 'passive') {
-          mps += (state.levels[u.id] || 0) * u.power;
-        }
-      });
-      return mps;
-    }
-
-    function getActiveMultiplier() {
-      return state.isFever ? 2 : 1;
-    }
-
-    function getEffectiveMPC() {
-      return getBaseMPC() * getActiveMultiplier();
-    }
-
-    function getEffectiveMPS() {
-      return getBaseMPS() * getActiveMultiplier();
+    function hasHeavenly(id) {
+      return state.heavenlyUpgrades.includes(id);
     }
 
     function getTotalGenerators(s = state) {
-      let total = 0;
-      UPGRADE_DEFINITIONS.forEach(u => {
-        if (u.type === 'passive') {
-          total += (s.levels[u.id] || 0);
+      return Object.values(s.generators).reduce((acc, val) => acc + (val || 0), 0);
+    }
+
+    function getPrestigeMultiplier() {
+      // +15% por cada Estrella de Sueño
+      return 1 + (state.dreamStars * 0.15);
+    }
+
+    function getGlobalMultiplier() {
+      let mult = getPrestigeMultiplier();
+      if (hasUpgrade('upg_global_1')) mult *= 2;
+      if (isFever) mult *= 3;
+      if (goldenFrenzyTimeLeft > 0) mult *= 2;
+      return mult;
+    }
+
+    function getGeneratorMps(gen) {
+      const count = state.generators[gen.id] || 0;
+      if (count === 0) return 0;
+
+      let mult = 1;
+      UPGRADES.forEach(u => {
+        if (u.type === 'gen_mult' && u.target === gen.id && hasUpgrade(u.id)) {
+          mult *= u.mult;
         }
+      });
+
+      // Bono por hitos cada 25 niveles del mismo generador (x1.5 por cada 25)
+      const milestoneBundles = Math.floor(count / 25);
+      if (milestoneBundles > 0) {
+        mult *= Math.pow(1.5, milestoneBundles);
+      }
+
+      return count * gen.baseMps * mult * getGlobalMultiplier();
+    }
+
+    function getTotalMPS() {
+      let total = 0;
+      GENERATORS.forEach(g => {
+        total += getGeneratorMps(g);
       });
       return total;
     }
 
-    function formatNumber(num) {
-      if (num >= 1000000) return (num / 1000000).toFixed(2) + 'M';
-      if (num >= 10000) return Math.floor(num).toLocaleString('es-ES');
-      return Math.floor(num).toLocaleString('es-ES');
+    function getComboMultiplier() {
+      if (comboCount < 5) return 1.0;
+      // Sube suavemente hasta x2.5 máximo
+      return Math.min(2.5, 1 + Math.floor(comboCount / 5) * 0.1);
     }
 
-    // --- 6. REFERENCIAS AL DOM ---
-    const coinsDisplay = document.getElementById('coins-display');
-    const mpcDisplay = document.getElementById('mpc-display');
-    const mpsDisplay = document.getElementById('mps-display');
-    const totalFansPill = document.getElementById('total-fans-pill');
-    const feverBar = document.getElementById('fever-bar');
-    const feverBadge = document.getElementById('fever-multiplier-badge');
-    const feverLabel = document.getElementById('fever-label');
-    const stageHint = document.getElementById('stage-hint');
-    const otoriBtn = document.getElementById('otori-btn');
-    const otoriImg = document.getElementById('otori-img');
-    const rippleContainer = document.getElementById('ripple-container');
-    const upgradesList = document.getElementById('upgrades-list');
-    const crowdVisual = document.getElementById('crowd-visual');
-    const toastContainer = document.getElementById('toast-container');
-    const achievementsBadge = document.getElementById('achievements-badge');
-
-    // --- 7. RENDERIZADO DE TIENDA Y UI ---
-    function renderUpgrades() {
-      upgradesList.innerHTML = '';
-
-      UPGRADE_DEFINITIONS.forEach(upg => {
-        const lvl = state.levels[upg.id] || 0;
-        const cost = getUpgradeCost(upg);
-        const canAfford = state.coins >= cost;
-        const bonusText = upg.type === 'click'
-          ? `+${upg.power} Moneda/clic`
-          : `+${upg.power} Monedas/seg`;
-
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.dataset.upgradeId = upg.id;
-        card.disabled = !canAfford;
-
-        card.className = `w-full text-left p-3.5 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${
-          canAfford
-            ? 'bg-white hover:bg-pink-50/80 border-pink-300 hover:border-pink-500 shadow-sm hover:shadow-md cursor-pointer active:scale-[0.99]'
-            : 'bg-slate-50/80 border-slate-200 opacity-65 cursor-not-allowed'
-        }`;
-
-        card.innerHTML = `
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-2xl sm:text-3xl shrink-0 ${
-              upg.type === 'click' ? 'bg-amber-100 border border-amber-300' : 'bg-pink-100 border border-pink-200'
-            }">
-              ${upg.icon}
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-display font-bold text-slate-800 text-base sm:text-lg truncate">${upg.name}</span>
-                <span class="text-xs font-extrabold px-2 py-0.5 rounded-full ${
-                  upg.type === 'click' ? 'bg-amber-100 text-amber-700' : 'bg-pink-100 text-pink-600'
-                }">
-                  Nvl. ${lvl}
-                </span>
-              </div>
-              <p class="text-xs text-slate-500 font-semibold line-clamp-1">${upg.description}</p>
-              <span class="inline-block mt-1 text-[11px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-                ${bonusText}
-              </span>
-            </div>
-          </div>
-
-          <div class="shrink-0 text-right">
-            <div class="px-3 py-1.5 rounded-xl font-display font-bold text-sm sm:text-base flex items-center justify-end gap-1 ${
-              canAfford
-                ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-xs'
-                : 'bg-slate-200 text-slate-500'
-            }">
-              <span>🌟</span>
-              <span>${formatNumber(cost)}</span>
-            </div>
-            <span class="text-[10px] font-bold ${canAfford ? 'text-pink-500' : 'text-slate-400'}">
-              ${canAfford ? '¡Contratar!' : 'Faltan monedas'}
-            </span>
-          </div>
-        `;
-
-        card.addEventListener('click', () => buyUpgrade(upg.id));
-        upgradesList.appendChild(card);
+    function getCritChance() {
+      let chance = 0.05; // 5% base
+      UPGRADES.forEach(u => {
+        if (u.type === 'click_mult_crit' && hasUpgrade(u.id)) {
+          chance += u.critBonus;
+        }
       });
+      return Math.min(0.45, chance);
     }
 
-    function updateUpgradeAffordability() {
-      const buttons = upgradesList.querySelectorAll('button[data-upgrade-id]');
-      buttons.forEach(btn => {
-        const id = btn.dataset.upgradeId;
-        const upg = UPGRADE_DEFINITIONS.find(u => u.id === id);
-        if (!upg) return;
-        const cost = getUpgradeCost(upg);
-        const canAfford = state.coins >= cost;
-        btn.disabled = !canAfford;
+    function getCritMultiplier() {
+      return hasHeavenly('heav_crit_power') ? 10 : 5;
+    }
 
-        if (canAfford) {
-          btn.classList.remove('bg-slate-50/80', 'border-slate-200', 'opacity-65', 'cursor-not-allowed');
-          btn.classList.add('bg-white', 'hover:bg-pink-50/80', 'border-pink-300', 'hover:border-pink-500', 'shadow-sm', 'cursor-pointer');
-          const pricePill = btn.querySelector('div.shrink-0 > div');
-          const statusText = btn.querySelector('div.shrink-0 > span');
-          if (pricePill) {
-            pricePill.className = 'px-3 py-1.5 rounded-xl font-display font-bold text-sm sm:text-base flex items-center justify-end gap-1 bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-xs';
-          }
-          if (statusText) {
-            statusText.className = 'text-[10px] font-bold text-pink-500';
-            statusText.textContent = '¡Contratar!';
-          }
+    function getEffectiveMPC() {
+      let base = 1;
+      UPGRADES.forEach(u => {
+        if ((u.type === 'click_mult' || u.type === 'click_mult_crit') && hasUpgrade(u.id)) {
+          base *= u.mult;
+        }
+      });
+
+      // Bonus % de MPS al clic
+      let mpsBonus = 0;
+      if (hasUpgrade('upg_click_mps_1')) {
+        mpsBonus += getTotalMPS() * 0.05;
+      }
+
+      return (base * getGlobalMultiplier() + mpsBonus) * getComboMultiplier();
+    }
+
+    // Cálculo de costos para compra x1, x10 o MAX
+    function getBulkCost(gen, quantity) {
+      const owned = state.generators[gen.id] || 0;
+      const r = gen.costMult;
+      const firstCost = gen.baseCost * Math.pow(r, owned);
+      if (quantity === 1) return Math.floor(firstCost);
+      return Math.floor(firstCost * ((Math.pow(r, quantity) - 1) / (r - 1)));
+    }
+
+    function getMaxAffordable(gen) {
+      const owned = state.generators[gen.id] || 0;
+      const r = gen.costMult;
+      const firstCost = gen.baseCost * Math.pow(r, owned);
+      if (state.coins < firstCost) return { count: 0, cost: Math.floor(firstCost) };
+
+      const maxN = Math.floor(Math.log((state.coins * (r - 1)) / firstCost + 1) / Math.log(r));
+      const safeN = Math.max(1, maxN);
+      return { count: safeN, cost: getBulkCost(gen, safeN) };
+    }
+
+    // Cálculo de Estrellas de Sueño al hacer Prestigio
+    function calculateClaimableStars() {
+      // Fórmula accesible: 1 estrella a partir de 50,000 monedas de gira, escalando con raíz cuadrada
+      if (state.runCoins < 50000) return 0;
+      return Math.floor(Math.sqrt(state.runCoins / 50000));
+    }
+
+    function getNextStarRequirement(currentClaimable) {
+      const nextStar = currentClaimable + 1;
+      return Math.pow(nextStar, 2) * 50000;
+    }
+
+    function formatNum(n) {
+      if (!isFinite(n)) return '0';
+      if (n >= 1e12) return (n / 1e12).toFixed(2) + 'T';
+      if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
+      if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
+      if (n >= 10000) return Math.floor(n).toLocaleString('es-ES');
+      if (n >= 100) return Math.floor(n).toLocaleString('es-ES');
+      return n % 1 === 0 ? n.toString() : n.toFixed(1);
+    }
+
+    // --- 9. EVENTOS ESPECIALES DORADOS (TAIYAKI DORADO / GLOBO) ---
+    const goldenLayer = document.getElementById('golden-event-layer');
+
+    function spawnGoldenEvent() {
+      const isTaiyaki = Math.random() < 0.55;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'golden-event-btn pointer-events-auto fixed z-40 flex flex-col items-center justify-center p-2 rounded-full bg-gradient-to-br from-amber-300 via-yellow-400 to-orange-400 border-4 border-white shadow-[0_0_25px_rgba(255,207,51,0.9)] cursor-pointer hover:scale-110 transition-transform';
+
+      const startX = 12 + Math.random() * 72; // % viewport
+      const startY = 18 + Math.random() * 58;
+      btn.style.left = `${startX}vw`;
+      btn.style.top = `${startY}vh`;
+
+      btn.innerHTML = `
+        <span class="text-3xl sm:text-4xl drop-shadow">${isTaiyaki ? '🐟' : '🎈'}</span>
+        <span class="text-[10px] font-display font-bold bg-white text-amber-700 px-2 py-0.5 rounded-full -mt-1 shadow-xs">
+          ${isTaiyaki ? '¡Taiyaki Dorado!' : '¡Globo Wonder!'}
+        </span>
+      `;
+
+      const removeTimer = setTimeout(() => {
+        if (btn.parentNode) btn.remove();
+      }, 11000);
+
+      btn.addEventListener('click', (e) => {
+        clearTimeout(removeTimer);
+        btn.remove();
+        state.goldenCaught += 1;
+        playSfx('golden');
+
+        const rect = btn.getBoundingClientRect();
+        spawnParticles(rect.left + 25, rect.top + 25, 18);
+
+        const bonusMult = hasHeavenly('heav_golden_freq') ? 1.5 : 1.0;
+        if (isTaiyaki) {
+          // Lluvia instantánea equivalente a 25 segundos de MPS + bono base
+          const reward = Math.max(150, (getTotalMPS() * 25 + getEffectiveMPC() * 20) * bonusMult);
+          addCoins(reward);
+          showToast('🐟 ¡Taiyaki Dorado!', `¡Ganaste +${formatNum(reward)} Monedas Sonrisa!`, 'amber');
+          spawnFloatingText(e.clientX, e.clientY, `+${formatNum(reward)} 🌟`, true);
         } else {
-          btn.classList.add('bg-slate-50/80', 'border-slate-200', 'opacity-65', 'cursor-not-allowed');
-          btn.classList.remove('bg-white', 'hover:bg-pink-50/80', 'border-pink-300', 'hover:border-pink-500', 'shadow-sm', 'cursor-pointer');
-          const pricePill = btn.querySelector('div.shrink-0 > div');
-          const statusText = btn.querySelector('div.shrink-0 > span');
-          if (pricePill) {
-            pricePill.className = 'px-3 py-1.5 rounded-xl font-display font-bold text-sm sm:text-base flex items-center justify-end gap-1 bg-slate-200 text-slate-500';
-          }
-          if (statusText) {
-            statusText.className = 'text-[10px] font-bold text-slate-400';
-            statusText.textContent = 'Faltan monedas';
-          }
+          // Frenesí x2 durante 15 segundos
+          goldenFrenzyTimeLeft = 15;
+          showToast('🎈 ¡Globo Wonderhoy!', '¡Frenesí x2 activado durante 15 segundos!', 'pink');
         }
-      });
-    }
 
-    function updateCrowdVisual() {
-      const emojis = [];
-      UPGRADE_DEFINITIONS.forEach(upg => {
-        if (upg.crowdEmoji) {
-          const count = Math.min(state.levels[upg.id] || 0, 12); // Máximo 12 íconos por tipo para mantener limpio el escenario
-          for (let i = 0; i < count; i++) {
-            emojis.push(upg.crowdEmoji);
-          }
-        }
+        checkAchievements();
+        updateHUD();
       });
 
-      if (emojis.length === 0) {
-        crowdVisual.innerHTML = '<span class="text-xs text-slate-400 italic">Aún no hay fans... ¡contrata al primero!</span>';
-      } else {
-        crowdVisual.innerHTML = emojis
-          .map((em, idx) => `<span class="inline-block animate-bounce" style="animation-delay: ${(idx % 5) * 0.12}s">${em}</span>`)
-          .join('');
-      }
+      goldenLayer.appendChild(btn);
     }
 
-    function updateHUD() {
-      coinsDisplay.textContent = formatNumber(state.coins);
-      mpcDisplay.textContent = `+${formatNumber(getEffectiveMPC())}`;
-      const mps = getEffectiveMPS();
-      mpsDisplay.textContent = `${mps % 1 === 0 ? formatNumber(mps) : mps.toFixed(1)} /s`;
-
-      const fansCount = getTotalGenerators();
-      totalFansPill.textContent = `${fansCount} ${fansCount === 1 ? 'Fan' : 'Fans'}`;
-
-      // Actualizar barra de Fiebre
-      feverBar.style.width = `${Math.min(100, Math.max(0, state.feverEnergy))}%`;
-      if (state.isFever) {
-        document.body.classList.add('fever-active');
-        feverBar.classList.add('fever-bar-fill');
-        feverBadge.textContent = `¡FIEBRE x2! (${Math.ceil(state.feverTimeLeft)}s)`;
-        feverBadge.className = 'px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 font-extrabold text-[11px] animate-pulse';
-        feverLabel.innerHTML = '🌟 ¡MODO WONDERHOY ACTIVO!';
-        stageHint.textContent = '¡Todas las monedas ganadas se multiplican x2! 🎉';
-      } else {
-        document.body.classList.remove('fever-active');
-        feverBar.classList.remove('fever-bar-fill');
-        feverBadge.textContent = 'Normal (x1)';
-        feverBadge.className = 'px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[11px]';
-        feverLabel.innerHTML = '🔥 Entusiasmo Wonderhoy';
-        stageHint.textContent = '¡Haz clic rápido en Otori para activar la Fiebre x2! ✨';
-      }
-
-      achievementsBadge.textContent = `${state.unlockedAchievements.length}/${ACHIEVEMENT_DEFINITIONS.length}`;
-      updateUpgradeAffordability();
+    // --- 10. ACCIONES DEL JUGADOR (CLICS, COMPRAS, PRESTIGIO) ---
+    function addCoins(amount) {
+      state.coins += amount;
+      state.runCoins += amount;
+      state.lifetimeCoins += amount;
     }
 
-    // --- 8. INTERACCIONES DE CLIC Y EFECTOS VISUALES ---
+    const otoriBtn = document.getElementById('otori-btn');
+    const rippleContainer = document.getElementById('ripple-container');
+
     function handleOtoriClick(e) {
-      const earned = getEffectiveMPC();
-      state.coins += earned;
-      state.totalCoinsEarned += earned;
-      state.totalClicks += 1;
+      tryStartBackgroundMusic();
 
-      // Aumentar barra de entusiasmo si no está ya en fiebre
-      if (!state.isFever) {
-        state.feverEnergy = Math.min(100, state.feverEnergy + 7.5);
-        if (state.feverEnergy >= 100) {
-          activateFeverMode();
+      state.totalClicks += 1;
+      comboCount += 1;
+      comboTimer = 2.2; // 2.2 segundos para mantener combo
+
+      // Evaluar crítico
+      const isCrit = Math.random() < getCritChance();
+      const critMult = isCrit ? getCritMultiplier() : 1;
+      if (isCrit) state.critsHit += 1;
+
+      const earned = getEffectiveMPC() * critMult;
+      addCoins(earned);
+
+      // Llenar barra de Fiebre "¡WONDERHOY!"
+      if (!isFever) {
+        feverEnergy = Math.min(100, feverEnergy + 6.5);
+        if (feverEnergy >= 100) {
+          isFever = true;
+          feverTimeLeft = hasHeavenly('heav_fever_time') ? 14 : 9;
+          state.feversTriggered += 1;
+          playSfx('fever');
+          showToast('🔥 ¡FIEBRE "¡WONDERHOY!"', '¡Toda tu producción se multiplica por x3!', 'amber');
+        } else {
+          playSfx(isCrit ? 'crit' : 'click');
         }
+      } else {
+        playSfx(isCrit ? 'crit' : 'click');
       }
 
-      playSound('click');
-      triggerOtoriBounce();
-      spawnClickRipple();
-
-      // Coordenadas del clic o centro del botón (si se activa por teclado)
-      const rect = otoriBtn.getBoundingClientRect();
-      const clientX = e.clientX || (rect.left + rect.width / 2);
-      const clientY = e.clientY || (rect.top + rect.height / 2);
-
-      spawnFloatingText(clientX, clientY, earned);
-      spawnParticles(clientX, clientY, state.isFever ? 10 : 6);
-
-      checkAchievements();
-      updateHUD();
-      saveGame();
-    }
-
-    function activateFeverMode() {
-      state.isFever = true;
-      state.feverTimeLeft = 8; // 8 segundos de multiplicador x2
-      state.feverEnergy = 100;
-      state.feverTriggered += 1;
-      playSound('fever');
-
-      const rect = otoriBtn.getBoundingClientRect();
-      spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
-    }
-
-    function triggerOtoriBounce() {
-      const tilt = (Math.random() * 12 - 6).toFixed(1) + 'deg';
+      // Animación del personaje y efectos
+      const tilt = (Math.random() * 14 - 7).toFixed(1) + 'deg';
       otoriImg.style.setProperty('--tilt', tilt);
       otoriImg.classList.remove('otori-clicked');
-      // Forzar reflow para reiniciar animación en clics muy seguidos
       void otoriImg.offsetWidth;
       otoriImg.classList.add('otori-clicked');
-    }
 
-    function spawnClickRipple() {
       const ring = document.createElement('div');
       ring.className = 'click-ripple';
       rippleContainer.appendChild(ring);
-      setTimeout(() => ring.remove(), 620);
-    }
+      setTimeout(() => ring.remove(), 610);
 
-    function spawnFloatingText(x, y, amount) {
-      const el = document.createElement('div');
-      el.className = 'floating-text';
+      const rect = otoriBtn.getBoundingClientRect();
+      const cx = e.clientX || (rect.left + rect.width / 2);
+      const cy = e.clientY || (rect.top + rect.height / 2);
 
-      const showPhrase = Math.random() < 0.32;
       const phrase = CLICK_PHRASES[Math.floor(Math.random() * CLICK_PHRASES.length)];
-      el.textContent = showPhrase ? `+${formatNumber(amount)} ${phrase}` : `+${formatNumber(amount)}`;
+      const label = isCrit
+        ? `💥 ¡SÚPER +${formatNum(earned)}!`
+        : (Math.random() < 0.35 ? `+${formatNum(earned)} ${phrase}` : `+${formatNum(earned)}`);
 
-      el.style.left = `${x}px`;
-      el.style.top = `${y - 10}px`;
-      el.style.fontSize = state.isFever ? '1.5rem' : '1.25rem';
-      el.style.color = state.isFever ? '#f59e0b' : '#ff3b8d';
-      el.style.setProperty('--drift-x', `${(Math.random() * 50 - 25).toFixed(0)}px`);
+      spawnFloatingText(cx, cy, label, isCrit || isFever);
+      spawnParticles(cx, cy, isCrit ? 14 : 6);
 
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 950);
+      checkAchievements();
+      updateHUD();
     }
 
-    function spawnParticles(x, y, count) {
-      const symbols = ['⭐', '✨', '💖', '🌸', '🎵'];
-      for (let i = 0; i < count; i++) {
-        const p = document.createElement('div');
-        p.className = 'particle text-sm sm:text-base';
-        p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-        p.style.left = `${x}px`;
-        p.style.top = `${y}px`;
+    function buyGenerator(genId) {
+      tryStartBackgroundMusic();
+      const gen = GENERATORS.find(g => g.id === genId);
+      if (!gen) return;
 
-        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.5);
-        const dist = 50 + Math.random() * 75;
-        p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
-        p.style.setProperty('--ty', `${Math.sin(angle) * dist - 20}px`);
-        p.style.setProperty('--rot', `${(Math.random() * 360 - 180).toFixed(0)}deg`);
+      let qty = 1;
+      let cost = 0;
 
-        document.body.appendChild(p);
-        setTimeout(() => p.remove(), 820);
+      if (buyMultiplier === 'max') {
+        const res = getMaxAffordable(gen);
+        qty = res.count;
+        cost = res.cost;
+      } else {
+        qty = buyMultiplier;
+        cost = getBulkCost(gen, qty);
       }
-    }
 
-    // --- 9. COMPRA DE MEJORAS ---
-    function buyUpgrade(id) {
-      const upg = UPGRADE_DEFINITIONS.find(u => u.id === id);
-      if (!upg) return;
-
-      const cost = getUpgradeCost(upg);
-      if (state.coins < cost) return;
+      if (qty <= 0 || state.coins < cost) return;
 
       state.coins -= cost;
-      state.levels[id] = (state.levels[id] || 0) + 1;
+      state.generators[gen.id] = (state.generators[gen.id] || 0) + qty;
 
-      playSound('buy');
+      playSfx('buy');
+      renderGenerators();
       renderUpgrades();
       updateCrowdVisual();
       checkAchievements();
@@ -933,198 +1355,764 @@
       saveGame();
     }
 
-    // --- 10. LOGROS Y NOTIFICACIONES ---
-    function checkAchievements() {
-      ACHIEVEMENT_DEFINITIONS.forEach(ach => {
-        if (!state.unlockedAchievements.includes(ach.id) && ach.check(state)) {
-          state.unlockedAchievements.push(ach.id);
-          showToast(ach);
-          playSound('fever');
-        }
-      });
+    function buyUpgrade(upgId) {
+      tryStartBackgroundMusic();
+      if (hasUpgrade(upgId)) return;
+      const upg = UPGRADES.find(u => u.id === upgId);
+      if (!upg || state.coins < upg.cost) return;
+
+      state.coins -= upg.cost;
+      state.purchasedUpgrades.push(upg.id);
+
+      playSfx('buy');
+      renderUpgrades();
+      renderGenerators();
+      checkAchievements();
+      updateHUD();
+      saveGame();
     }
 
-    function showToast(ach) {
+    function buyHeavenlyUpgrade(heavId) {
+      if (hasHeavenly(heavId)) return;
+      const item = HEAVENLY_UPGRADES.find(h => h.id === heavId);
+      if (!item || state.dreamStars < item.cost) return;
+
+      state.dreamStars -= item.cost;
+      state.heavenlyUpgrades.push(item.id);
+
+      playSfx('fever');
+      renderPrestigeTab();
+      updateHUD();
+      saveGame();
+    }
+
+    function executePrestige() {
+      const gain = calculateClaimableStars();
+      if (gain <= 0) return;
+
+      const preserved = {
+        lifetimeCoins: state.lifetimeCoins,
+        totalClicks: state.totalClicks,
+        critsHit: state.critsHit,
+        feversTriggered: state.feversTriggered,
+        goldenCaught: state.goldenCaught,
+        prestigesDone: state.prestigesDone + 1,
+        playTimeSeconds: state.playTimeSeconds,
+        dreamStars: state.dreamStars + gain,
+        heavenlyUpgrades: [...state.heavenlyUpgrades],
+        unlockedAchievements: [...state.unlockedAchievements],
+        sfxEnabled: state.sfxEnabled,
+        musicVolume: state.musicVolume
+      };
+
+      state = { ...createInitialState(), ...preserved };
+      if (hasHeavenly('heav_start_coins')) {
+        state.coins = 1000;
+        state.runCoins = 1000;
+      }
+
+      comboCount = 0;
+      feverEnergy = 0;
+      isFever = false;
+      goldenFrenzyTimeLeft = 0;
+
+      playSfx('fever');
+      showToast('🌍 ¡Gran Gira Completada!', `Obtuviste +${gain} Estrellas de Sueño ✨`, 'purple');
+
+      renderGenerators();
+      renderUpgrades();
+      renderPrestigeTab();
+      updateCrowdVisual();
+      checkAchievements();
+      updateHUD();
+      saveGame();
+    }
+
+    // --- 11. EFECTOS VISUALES AUXILIARES ---
+    function spawnFloatingText(x, y, text, highlight = false) {
+      const el = document.createElement('div');
+      el.className = 'floating-text';
+      el.textContent = text;
+      el.style.left = `${x}px`;
+      el.style.top = `${y - 12}px`;
+      el.style.fontSize = highlight ? '1.45rem' : '1.15rem';
+      el.style.color = highlight ? '#f59e0b' : '#ff3b8d';
+      el.style.setProperty('--drift-x', `${(Math.random() * 54 - 27).toFixed(0)}px`);
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 950);
+    }
+
+    function spawnParticles(x, y, count) {
+      const icons = ['⭐', '✨', '💖', '🌸', '🎵'];
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle text-sm sm:text-base';
+        p.textContent = icons[Math.floor(Math.random() * icons.length)];
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const dist = 48 + Math.random() * 75;
+        p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--ty', `${Math.sin(angle) * dist - 20}px`);
+        p.style.setProperty('--rot', `${(Math.random() * 360 - 180).toFixed(0)}deg`);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 850);
+      }
+    }
+
+    const toastContainer = document.getElementById('toast-container');
+    function showToast(title, subtitle, color = 'amber') {
+      const borderClass = color === 'purple' ? 'border-purple-400' : (color === 'pink' ? 'border-pink-400' : 'border-amber-400');
+      const titleClass = color === 'purple' ? 'text-purple-600' : (color === 'pink' ? 'text-pink-600' : 'text-amber-600');
+
       const toast = document.createElement('div');
-      toast.className = 'toast-anim bg-white border-2 border-amber-400 shadow-xl rounded-2xl px-4 py-3 flex items-center gap-3 w-full';
+      toast.className = `toast-card bg-white border-2 ${borderClass} shadow-xl rounded-2xl px-4 py-2.5 flex items-center gap-3 w-full`;
       toast.innerHTML = `
-        <div class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-2xl shrink-0">
-          ${ach.icon}
-        </div>
+        <div class="text-2xl shrink-0">🌟</div>
         <div>
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">¡Logro Desbloqueado!</div>
-          <div class="font-display font-bold text-slate-800 text-sm">${ach.title}</div>
-          <div class="text-xs text-slate-500">${ach.desc}</div>
+          <div class="text-xs font-extrabold uppercase tracking-wider ${titleClass}">${title}</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-700">${subtitle}</div>
         </div>
       `;
       toastContainer.appendChild(toast);
-      setTimeout(() => toast.remove(), 3500);
+      setTimeout(() => toast.remove(), 3650);
     }
 
-    function renderAchievementsModal() {
-      const list = document.getElementById('achievements-list');
-      list.innerHTML = '';
+    // --- 12. RENDERIZADO DE PESTAÑAS Y UI ---
+    const generatorsList = document.getElementById('generators-list');
 
-      ACHIEVEMENT_DEFINITIONS.forEach(ach => {
-        const unlocked = state.unlockedAchievements.includes(ach.id);
-        const item = document.createElement('div');
-        item.className = `p-3 rounded-2xl border flex items-center gap-3 ${
-          unlocked
-            ? 'bg-amber-50 border-amber-300'
-            : 'bg-slate-50 border-slate-200 opacity-60'
+    function renderGenerators() {
+      generatorsList.innerHTML = '';
+      const totalMps = getTotalMPS();
+
+      GENERATORS.forEach(gen => {
+        const owned = state.generators[gen.id] || 0;
+        let qtyToBuy = 1;
+        let cost = 0;
+
+        if (buyMultiplier === 'max') {
+          const maxInfo = getMaxAffordable(gen);
+          qtyToBuy = Math.max(1, maxInfo.count);
+          cost = maxInfo.cost;
+        } else {
+          qtyToBuy = buyMultiplier;
+          cost = getBulkCost(gen, qtyToBuy);
+        }
+
+        const canAfford = state.coins >= cost;
+        const currentMps = getGeneratorMps(gen);
+        const sharePct = totalMps > 0 ? ((currentMps / totalMps) * 100).toFixed(1) : '0.0';
+
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.dataset.genId = gen.id;
+        row.disabled = !canAfford;
+
+        row.className = `w-full text-left p-3 rounded-2xl border-2 transition-all flex items-center justify-between gap-2.5 ${
+          canAfford
+            ? 'bg-white hover:bg-pink-50/80 border-pink-300 hover:border-pink-500 shadow-xs cursor-pointer active:scale-[0.99]'
+            : 'bg-slate-50/80 border-slate-200 opacity-65 cursor-not-allowed'
         }`;
-        item.innerHTML = `
-          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-2xl shrink-0 ${
-            unlocked ? 'bg-amber-200/70' : 'bg-slate-200 grayscale'
-          }">
-            ${ach.icon}
-          </div>
-          <div>
-            <div class="font-display font-bold text-sm ${unlocked ? 'text-amber-900' : 'text-slate-600'}">
-              ${ach.title} ${unlocked ? '✅' : '🔒'}
+
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-pink-100 border border-pink-200 flex items-center justify-center text-2xl shrink-0">
+              ${gen.icon}
             </div>
-            <div class="text-xs text-slate-500">${ach.desc}</div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-display font-bold text-slate-800 text-sm sm:text-base truncate">${gen.name}</span>
+                <span class="text-xs font-extrabold bg-pink-100 text-pink-700 px-2 py-0.5 rounded-full">
+                  ${owned}
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 font-semibold truncate">${gen.desc}</p>
+              <div class="flex items-center gap-2 mt-1 text-[11px] font-extrabold">
+                <span class="text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                  +${formatNum(currentMps)} /s
+                </span>
+                ${owned > 0 ? `<span class="text-slate-400">(${sharePct}%)</span>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="shrink-0 text-right">
+            <div class="px-3 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm flex items-center justify-end gap-1 ${
+              canAfford ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white' : 'bg-slate-200 text-slate-500'
+            }">
+              <span>🌟</span>
+              <span>${formatNum(cost)}</span>
+            </div>
+            <span class="text-[10px] font-extrabold ${canAfford ? 'text-pink-600' : 'text-slate-400'}">
+              +${qtyToBuy} ${qtyToBuy === 1 ? 'unidad' : 'unidades'}
+            </span>
           </div>
         `;
-        list.appendChild(item);
+
+        row.addEventListener('click', () => buyGenerator(gen.id));
+        generatorsList.appendChild(row);
       });
     }
 
-    // --- 11. BUCLE PRINCIPAL (10 TICKS POR SEGUNDO) ---
-    let lastTick = performance.now();
-    let saveAccumulator = 0;
+    const upgradesList = document.getElementById('upgrades-list');
+    const upgradesDot = document.getElementById('upgrades-available-dot');
+
+    function renderUpgrades() {
+      upgradesList.innerHTML = '';
+      let anyAffordable = false;
+
+      UPGRADES.forEach(upg => {
+        const bought = hasUpgrade(upg.id);
+        const unlocked = bought || upg.req(state);
+        if (!unlocked) return;
+
+        const canAfford = !bought && state.coins >= upg.cost;
+        if (canAfford) anyAffordable = true;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.disabled = bought || !canAfford;
+
+        card.className = `w-full text-left p-3 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${
+          bought
+            ? 'bg-emerald-50/70 border-emerald-200 opacity-80 cursor-default'
+            : canAfford
+              ? 'bg-white hover:bg-amber-50/80 border-amber-300 hover:border-amber-500 shadow-xs cursor-pointer active:scale-[0.99]'
+              : 'bg-slate-50/80 border-slate-200 opacity-65 cursor-not-allowed'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center text-2xl shrink-0 ${
+              bought ? 'bg-emerald-100' : 'bg-amber-100 border border-amber-200'
+            }">
+              ${upg.icon}
+            </div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-slate-800 text-sm sm:text-base truncate">${upg.name}</div>
+              <p class="text-xs text-slate-500 font-semibold">${upg.desc}</p>
+            </div>
+          </div>
+
+          <div class="shrink-0">
+            ${
+              bought
+                ? '<span class="px-3 py-1 rounded-xl bg-emerald-200 text-emerald-800 font-extrabold text-xs">Adquirida ✅</span>'
+                : `<div class="px-3 py-1.5 rounded-xl font-display font-bold text-xs sm:text-sm flex items-center gap-1 ${
+                    canAfford ? 'bg-amber-400 text-amber-950' : 'bg-slate-200 text-slate-500'
+                  }">
+                    <span>🌟</span>
+                    <span>${formatNum(upg.cost)}</span>
+                  </div>`
+            }
+          </div>
+        `;
+
+        if (!bought) {
+          card.addEventListener('click', () => buyUpgrade(upg.id));
+        }
+        upgradesList.appendChild(card);
+      });
+
+      if (upgradesList.children.length === 0) {
+        upgradesList.innerHTML = '<p class="text-center text-sm text-slate-400 py-8">Sigue haciendo clics y contratando fans para descubrir mejoras.</p>';
+      }
+
+      if (anyAffordable) upgradesDot.classList.remove('hidden');
+      else upgradesDot.classList.add('hidden');
+    }
+
+    function renderPrestigeTab() {
+      const claimable = calculateClaimableStars();
+      const nextReq = getNextStarRequirement(claimable);
+
+      document.getElementById('prestige-current-stars').textContent = `${state.dreamStars} ✨`;
+      document.getElementById('prestige-current-bonus').textContent = `Bono activo: +${Math.round(state.dreamStars * 15)}% producción`;
+      document.getElementById('prestige-claimable-stars').textContent = `+${claimable} ✨`;
+      document.getElementById('prestige-next-req').textContent = `Siguiente estrella en: ${formatNum(nextReq)} 🌟 (en esta gira)`;
+
+      const btnPrestige = document.getElementById('btn-do-prestige');
+      if (claimable > 0) {
+        btnPrestige.disabled = false;
+        btnPrestige.className = 'w-full py-3 rounded-2xl font-display font-bold text-base sm:text-lg transition shadow-md bg-white text-purple-700 hover:bg-amber-100 cursor-pointer active:scale-98';
+        btnPrestige.textContent = `🌍 ¡Iniciar Gran Gira y ganar +${claimable} Estrellas!`;
+      } else {
+        btnPrestige.disabled = true;
+        btnPrestige.className = 'w-full py-3 rounded-2xl font-display font-bold text-sm sm:text-base transition bg-white/25 text-white/80 cursor-not-allowed';
+        btnPrestige.textContent = `Alcanza 50,000 Monedas en esta gira para obtener tu 1ª Estrella`;
+      }
+
+      // Renderizar Mejoras Celestiales
+      const heavList = document.getElementById('heavenly-upgrades-list');
+      heavList.innerHTML = '';
+
+      HEAVENLY_UPGRADES.forEach(item => {
+        const bought = hasHeavenly(item.id);
+        const canAfford = !bought && state.dreamStars >= item.cost;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = bought || !canAfford;
+        btn.className = `w-full text-left p-3 rounded-2xl border-2 transition flex items-center justify-between gap-3 ${
+          bought
+            ? 'bg-purple-50 border-purple-200 opacity-80'
+            : canAfford
+              ? 'bg-white hover:bg-purple-50 border-purple-300 cursor-pointer'
+              : 'bg-slate-50 border-slate-200 opacity-60 cursor-not-allowed'
+        }`;
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">${item.icon}</span>
+            <div>
+              <div class="font-display font-bold text-sm text-slate-800">${item.name}</div>
+              <p class="text-xs text-slate-500">${item.desc}</p>
+            </div>
+          </div>
+          <div class="shrink-0">
+            ${
+              bought
+                ? '<span class="text-xs font-extrabold text-purple-700 bg-purple-100 px-2.5 py-1 rounded-xl">Activa ✨</span>'
+                : `<span class="px-3 py-1 rounded-xl font-display font-bold text-xs ${
+                    canAfford ? 'bg-purple-600 text-white' : 'bg-slate-200 text-slate-500'
+                  }">${item.cost} ✨</span>`
+            }
+          </div>
+        `;
+
+        if (!bought) btn.addEventListener('click', () => buyHeavenlyUpgrade(item.id));
+        heavList.appendChild(btn);
+      });
+    }
+
+    function renderAchievementsAndStats() {
+      // Estadísticas
+      const statsGrid = document.getElementById('stats-grid');
+      const mins = Math.floor(state.playTimeSeconds / 60);
+      const secs = Math.floor(state.playTimeSeconds % 60);
+
+      const statsData = [
+        { label: 'Monedas Históricas', val: formatNum(state.lifetimeCoins) + ' 🌟' },
+        { label: 'Clics Totales', val: formatNum(state.totalClicks) },
+        { label: 'Críticos Acertados', val: formatNum(state.critsHit) },
+        { label: 'Fiebres Activadas', val: formatNum(state.feversTriggered) },
+        { label: 'Dorados Atrapados', val: formatNum(state.goldenCaught) },
+        { label: 'Tiempo de Show', val: `${mins}m ${secs}s` }
+      ];
+
+      statsGrid.innerHTML = statsData.map(st => `
+        <div class="bg-white rounded-xl p-2 border border-amber-200">
+          <div class="text-[10px] font-bold text-slate-400 uppercase">${st.label}</div>
+          <div class="font-display font-bold text-sm text-slate-800">${st.val}</div>
+        </div>
+      `).join('');
+
+      // Logros
+      const achGrid = document.getElementById('achievements-grid');
+      achGrid.innerHTML = '';
+      document.getElementById('achievements-counter-text').textContent =
+        `${state.unlockedAchievements.length} / ${ACHIEVEMENTS.length}`;
+
+      ACHIEVEMENTS.forEach(ach => {
+        const unlocked = state.unlockedAchievements.includes(ach.id);
+        const card = document.createElement('div');
+        card.className = `p-2.5 rounded-2xl border flex items-center gap-2.5 ${
+          unlocked ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-200 opacity-55'
+        }`;
+        card.innerHTML = `
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center text-xl shrink-0 ${
+            unlocked ? 'bg-amber-200/70' : 'bg-slate-200 grayscale'
+          }">${ach.icon}</div>
+          <div class="min-w-0">
+            <div class="font-display font-bold text-xs truncate ${unlocked ? 'text-amber-900' : 'text-slate-600'}">
+              ${ach.title} ${unlocked ? '✅' : ''}
+            </div>
+            <div class="text-[11px] text-slate-500 leading-tight">${ach.desc}</div>
+          </div>
+        `;
+        achGrid.appendChild(card);
+      });
+    }
+
+    function updateCrowdVisual() {
+      const crowdVisual = document.getElementById('crowd-visual');
+      const crowdStatus = document.getElementById('crowd-cheer-status');
+      const emojis = [];
+
+      GENERATORS.forEach(gen => {
+        const count = Math.min(state.generators[gen.id] || 0, 8);
+        for (let i = 0; i < count; i++) emojis.push(gen.crowdEmoji);
+      });
+
+      if (emojis.length === 0) {
+        crowdVisual.innerHTML = '<span class="text-xs text-slate-400 italic">Contrata fans a la derecha para llenar el escenario</span>';
+        crowdStatus.textContent = 'Esperando espectáculo';
+      } else {
+        crowdVisual.innerHTML = emojis
+          .map((em, i) => `<span class="inline-block animate-bounce" style="animation-delay:${(i % 6) * 0.1}s">${em}</span>`)
+          .join('');
+        crowdStatus.textContent = isFever ? '¡Público enloquecido! 🔥' : '¡Animando a Otori!';
+      }
+    }
+
+    function checkAchievements() {
+      ACHIEVEMENTS.forEach(ach => {
+        if (!state.unlockedAchievements.includes(ach.id) && ach.check(state)) {
+          state.unlockedAchievements.push(ach.id);
+          showToast(`🏆 Logro: ${ach.title}`, ach.desc, 'amber');
+          playSfx('fever');
+        }
+      });
+    }
+
+    // --- 13. ACTUALIZACIÓN LIGERA DEL HUD ---
+    const coinsDisplay = document.getElementById('coins-display');
+    const mpcDisplay = document.getElementById('mpc-display');
+    const mpsDisplay = document.getElementById('mps-display');
+    const totalFansPill = document.getElementById('total-fans-pill');
+    const comboBadge = document.getElementById('combo-badge');
+    const feverBar = document.getElementById('fever-bar');
+    const feverBadge = document.getElementById('fever-multiplier-badge');
+    const stageHint = document.getElementById('stage-hint');
+
+    function updateHUD() {
+      coinsDisplay.textContent = formatNum(state.coins);
+      mpcDisplay.textContent = `+${formatNum(getEffectiveMPC())}`;
+      mpsDisplay.textContent = `${formatNum(getTotalMPS())} /s`;
+
+      const fans = getTotalGenerators();
+      totalFansPill.textContent = `${fans} ${fans === 1 ? 'Fan' : 'Fans'}`;
+
+      // Estrellas de Sueño en header
+      const starsPill = document.getElementById('header-stars-pill');
+      const bonusTag = document.getElementById('prestige-bonus-tag');
+      if (state.dreamStars > 0) {
+        starsPill.classList.remove('hidden');
+        starsPill.classList.add('flex');
+        document.getElementById('header-stars-count').textContent = state.dreamStars;
+        bonusTag.classList.remove('hidden');
+        bonusTag.textContent = `+${Math.round(state.dreamStars * 15)}% Bono Estelar`;
+      } else {
+        starsPill.classList.add('hidden');
+        bonusTag.classList.add('hidden');
+      }
+
+      // Combo
+      const cMult = getComboMultiplier();
+      if (cMult > 1.0) {
+        comboBadge.classList.remove('hidden');
+        comboBadge.textContent = `Combo x${cMult.toFixed(1)}`;
+      } else {
+        comboBadge.classList.add('hidden');
+      }
+
+      // Fiebre y Frenesí
+      feverBar.style.width = `${Math.min(100, Math.max(0, feverEnergy))}%`;
+      if (isFever) {
+        document.body.classList.add('fever-active');
+        feverBar.classList.add('fever-stripes');
+        feverBadge.textContent = `¡FIEBRE x3! (${Math.ceil(feverTimeLeft)}s)`;
+        feverBadge.className = 'px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 font-extrabold text-[11px] animate-pulse';
+      } else {
+        document.body.classList.remove('fever-active');
+        feverBar.classList.remove('fever-stripes');
+        feverBadge.textContent = goldenFrenzyTimeLeft > 0 ? `¡Frenesí x2! (${Math.ceil(goldenFrenzyTimeLeft)}s)` : 'Normal (x1)';
+        feverBadge.className = goldenFrenzyTimeLeft > 0
+          ? 'px-2.5 py-0.5 rounded-full bg-pink-500 text-white font-extrabold text-[11px]'
+          : 'px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 text-[11px]';
+      }
+
+      if (isFever && goldenFrenzyTimeLeft > 0) {
+        stageHint.textContent = '¡MEGA SHOW x6 ACTIVO! (Fiebre x3 + Globo x2) 🎉🔥';
+      } else if (isFever) {
+        stageHint.textContent = '¡FIEBRE "¡WONDERHOY!" x3 EN CURSO! ✨';
+      } else if (goldenFrenzyTimeLeft > 0) {
+        stageHint.textContent = `¡Frenesí del Globo Wonder x2 activo (${Math.ceil(goldenFrenzyTimeLeft)}s)! 🎈`;
+      } else {
+        stageHint.textContent = '¡Haz clic rápido para subir el Combo y activar la Fiebre x3! ✨';
+      }
+
+      // Actualizar disponibilidad de botones en la pestaña activa
+      if (activeTab === 'fans') {
+        const rows = generatorsList.querySelectorAll('button[data-gen-id]');
+        rows.forEach(row => {
+          const gen = GENERATORS.find(g => g.id === row.dataset.genId);
+          if (!gen) return;
+          let cost = buyMultiplier === 'max' ? getMaxAffordable(gen).cost : getBulkCost(gen, buyMultiplier);
+          const ok = state.coins >= cost;
+          row.disabled = !ok;
+          if (ok) {
+            row.classList.remove('bg-slate-50/80', 'border-slate-200', 'opacity-65', 'cursor-not-allowed');
+            row.classList.add('bg-white', 'hover:bg-pink-50/80', 'border-pink-300', 'shadow-xs', 'cursor-pointer');
+          } else {
+            row.classList.add('bg-slate-50/80', 'border-slate-200', 'opacity-65', 'cursor-not-allowed');
+            row.classList.remove('bg-white', 'hover:bg-pink-50/80', 'border-pink-300', 'shadow-xs', 'cursor-pointer');
+          }
+        });
+      }
+    }
+
+    // --- 14. BUCLE PRINCIPAL (GAME LOOP) ---
+    let lastTime = performance.now();
+    let uiRefreshTimer = 0;
+    let autoSaveTimer = 0;
 
     function gameLoop(now) {
-      const dt = Math.min((now - lastTick) / 1000, 0.5);
-      lastTick = now;
+      const dt = Math.min((now - lastTime) / 1000, 0.5);
+      lastTime = now;
 
-      // Ingresos pasivos por segundo
-      const currentMPS = getEffectiveMPS();
-      if (currentMPS > 0) {
-        const gained = currentMPS * dt;
-        state.coins += gained;
-        state.totalCoinsEarned += gained;
+      state.playTimeSeconds += dt;
+
+      // Ingresos pasivos
+      const mps = getTotalMPS();
+      if (mps > 0) {
+        addCoins(mps * dt);
       }
 
-      // Gestión de Fiebre Wonderhoy
-      if (state.isFever) {
-        state.feverTimeLeft -= dt;
-        state.feverEnergy = (state.feverTimeLeft / 8) * 100;
-        if (state.feverTimeLeft <= 0) {
-          state.isFever = false;
-          state.feverTimeLeft = 0;
-          state.feverEnergy = 0;
+      // Decaimiento de combo
+      if (comboTimer > 0) {
+        comboTimer -= dt;
+        if (comboTimer <= 0) {
+          comboCount = 0;
         }
-      } else if (state.feverEnergy > 0) {
-        // Decaimiento suave si deja de hacer clic
-        state.feverEnergy = Math.max(0, state.feverEnergy - 11 * dt);
       }
 
-      checkAchievements();
+      // Temporizador de Fiebre
+      if (isFever) {
+        feverTimeLeft -= dt;
+        const maxFeverDur = hasHeavenly('heav_fever_time') ? 14 : 9;
+        feverEnergy = (feverTimeLeft / maxFeverDur) * 100;
+        if (feverTimeLeft <= 0) {
+          isFever = false;
+          feverEnergy = 0;
+          updateCrowdVisual();
+        }
+      } else if (feverEnergy > 0) {
+        feverEnergy = Math.max(0, feverEnergy - 9 * dt);
+      }
+
+      // Temporizador de Frenesí Dorado
+      if (goldenFrenzyTimeLeft > 0) {
+        goldenFrenzyTimeLeft = Math.max(0, goldenFrenzyTimeLeft - dt);
+      }
+
+      // Aparición de eventos especiales dorados
+      nextGoldenSpawnTimer -= dt;
+      if (nextGoldenSpawnTimer <= 0) {
+        spawnGoldenEvent();
+        const baseInterval = hasHeavenly('heav_golden_freq') ? 26 : 42;
+        nextGoldenSpawnTimer = baseInterval + Math.random() * 18;
+      }
+
       updateHUD();
 
-      // Guardado automático cada 3 segundos
-      saveAccumulator += dt;
-      if (saveAccumulator >= 3) {
-        saveAccumulator = 0;
+      // Refresco periódico de pestañas secundarias
+      uiRefreshTimer += dt;
+      if (uiRefreshTimer >= 0.6) {
+        uiRefreshTimer = 0;
+        checkAchievements();
+        if (activeTab === 'upgrades') renderUpgrades();
+        if (activeTab === 'prestige') renderPrestigeTab();
+        if (activeTab === 'achievements') renderAchievementsAndStats();
+      }
+
+      // Autoguardado cada 10s
+      autoSaveTimer += dt;
+      if (autoSaveTimer >= 10) {
+        autoSaveTimer = 0;
         saveGame();
       }
 
       requestAnimationFrame(gameLoop);
     }
 
-    // --- 12. PERSISTENCIA LOCAL ---
-    const STORAGE_KEY = 'wonderhoy_clicker_demo_v1';
+    // --- 15. GUARDADO, EXPORTACIÓN E IMPORTACIÓN ---
+    const SAVE_KEY = 'wonderhoy_showtime_tycoon_v1';
 
     function saveGame() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        // Ignorar errores de almacenamiento privado
-      }
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
 
     function loadGame() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          state = { ...createDefaultState(), ...parsed };
-          // Asegurar que todas las claves de niveles existan
-          UPGRADE_DEFINITIONS.forEach(u => {
-            if (typeof state.levels[u.id] !== 'number') state.levels[u.id] = 0;
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...createInitialState(), ...parsed };
+          GENERATORS.forEach(g => {
+            if (typeof state.generators[g.id] !== 'number') state.generators[g.id] = 0;
           });
         }
       } catch (e) {
-        state = createDefaultState();
+        state = createInitialState();
       }
     }
 
-    // --- 13. EVENTOS DE INTERFAZ ---
+    // --- 16. INICIALIZACIÓN DE EVENTOS DE INTERFAZ ---
     otoriBtn.addEventListener('click', handleOtoriClick);
 
-    // Soporte con tecla Espacio / Enter cuando el botón tiene foco
-    otoriBtn.addEventListener('keydown', (e) => {
-      if (e.code === 'Space' || e.code === 'Enter') {
-        e.preventDefault();
-        handleOtoriClick(e);
-      }
-    });
+    // Cambio de pestañas
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = 'tab-btn py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-pink-100 cursor-pointer relative';
+        });
+        btn.className = 'tab-btn py-2 px-2 rounded-xl font-display font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 bg-pink-500 text-white shadow-sm cursor-pointer relative';
 
-    // Botón de sonido
-    const btnSound = document.getElementById('btn-sound');
-    const soundIcon = document.getElementById('sound-icon');
-    btnSound.addEventListener('click', () => {
-      state.soundEnabled = !state.soundEnabled;
-      soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
-      if (state.soundEnabled) playSound('click');
-      saveGame();
-    });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        const activePanel = document.getElementById(`tab-panel-${activeTab}`);
+        activePanel.classList.remove('hidden');
+        activePanel.classList.add('flex');
 
-    // Modales de Logros
-    const achievementsModal = document.getElementById('achievements-modal');
-    document.getElementById('btn-achievements').addEventListener('click', () => {
-      renderAchievementsModal();
-      achievementsModal.classList.remove('hidden');
-      achievementsModal.classList.add('flex');
-    });
-    ['close-achievements', 'close-achievements-btn'].forEach(id => {
-      document.getElementById(id).addEventListener('click', () => {
-        achievementsModal.classList.add('hidden');
-        achievementsModal.classList.remove('flex');
+        if (activeTab === 'fans') renderGenerators();
+        if (activeTab === 'upgrades') renderUpgrades();
+        if (activeTab === 'prestige') renderPrestigeTab();
+        if (activeTab === 'achievements') renderAchievementsAndStats();
       });
     });
 
-    // Modal de Reinicio
-    const resetModal = document.getElementById('reset-modal');
-    document.getElementById('btn-reset').addEventListener('click', () => {
-      resetModal.classList.remove('hidden');
-      resetModal.classList.add('flex');
-    });
-    document.getElementById('cancel-reset').addEventListener('click', () => {
-      resetModal.classList.add('hidden');
-      resetModal.classList.remove('flex');
-    });
-    document.getElementById('confirm-reset').addEventListener('click', () => {
-      const keepSound = state.soundEnabled;
-      state = createDefaultState();
-      state.soundEnabled = keepSound;
-      saveGame();
-      renderUpgrades();
-      updateCrowdVisual();
-      updateHUD();
-      resetModal.classList.add('hidden');
-      resetModal.classList.remove('flex');
+    // Multiplicadores de compra (x1, x10, MAX)
+    document.querySelectorAll('.buy-mult-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.buyMult;
+        buyMultiplier = val === 'max' ? 'max' : parseInt(val, 10);
+
+        document.querySelectorAll('.buy-mult-btn').forEach(b => {
+          b.className = 'buy-mult-btn px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-600 hover:bg-white cursor-pointer';
+        });
+        btn.className = 'buy-mult-btn px-2.5 py-1 rounded-lg text-xs font-extrabold bg-pink-500 text-white shadow-2xs cursor-pointer';
+        renderGenerators();
+      });
     });
 
-    // --- 14. INICIALIZACIÓN ---
-    window.addEventListener('DOMContentLoaded', () => {
-      loadGame();
-      soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
+    // Botón SFX
+    const btnSfx = document.getElementById('btn-sfx-toggle');
+    const sfxIcon = document.getElementById('sfx-icon');
+    btnSfx.addEventListener('click', () => {
+      state.sfxEnabled = !state.sfxEnabled;
+      sfxIcon.textContent = state.sfxEnabled ? '🔊' : '🔇';
+      if (state.sfxEnabled) playSfx('click');
+      saveGame();
+    });
+
+    // Modal de Prestigio
+    const prestigeModal = document.getElementById('prestige-modal');
+    document.getElementById('btn-do-prestige').addEventListener('click', () => {
+      const gain = calculateClaimableStars();
+      if (gain <= 0) return;
+      document.getElementById('modal-prestige-gain').textContent = `+${gain} Estrellas de Sueño ✨`;
+      prestigeModal.classList.remove('hidden');
+      prestigeModal.classList.add('flex');
+    });
+    document.getElementById('cancel-prestige').addEventListener('click', () => {
+      prestigeModal.classList.add('hidden');
+      prestigeModal.classList.remove('flex');
+    });
+    document.getElementById('confirm-prestige').addEventListener('click', () => {
+      prestigeModal.classList.add('hidden');
+      prestigeModal.classList.remove('flex');
+      executePrestige();
+    });
+
+    // Modal de Opciones / Guardado
+    const settingsModal = document.getElementById('settings-modal');
+    const saveCodeBox = document.getElementById('save-code-box');
+
+    document.getElementById('btn-settings').addEventListener('click', () => {
+      saveCodeBox.value = '';
+      settingsModal.classList.remove('hidden');
+      settingsModal.classList.add('flex');
+    });
+    document.getElementById('close-settings').addEventListener('click', () => {
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+    });
+
+    document.getElementById('btn-manual-save').addEventListener('click', () => {
+      saveGame();
+      showToast('💾 Guardado', 'Tu progreso ha sido guardado correctamente.', 'pink');
+    });
+
+    document.getElementById('btn-export-save').addEventListener('click', () => {
+      saveGame();
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      saveCodeBox.value = encoded;
+      saveCodeBox.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      showToast('📤 Código Exportado', 'Código generado y copiado al portapapeles.', 'amber');
+    });
+
+    document.getElementById('btn-import-save').addEventListener('click', () => {
+      const code = saveCodeBox.value.trim();
+      if (!code) return;
+      try {
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(code))));
+        if (typeof decoded.coins === 'number') {
+          state = { ...createInitialState(), ...decoded };
+          saveGame();
+          renderGenerators();
+          renderUpgrades();
+          renderPrestigeTab();
+          renderAchievementsAndStats();
+          updateCrowdVisual();
+          updateHUD();
+          showToast('📥 Partida Cargada', '¡Progreso importado con éxito!', 'pink');
+        }
+      } catch (e) {
+        showToast('⚠️ Error', 'El código de guardado no es válido.', 'amber');
+      }
+    });
+
+    // Reinicio total con doble confirmación integrada
+    let resetArmed = false;
+    const btnResetAll = document.getElementById('btn-reset-all');
+    btnResetAll.addEventListener('click', () => {
+      if (!resetArmed) {
+        resetArmed = true;
+        btnResetAll.textContent = '⚠️ Pulsa de nuevo para confirmar borrado';
+        setTimeout(() => {
+          resetArmed = false;
+          btnResetAll.textContent = '🗑️ Reiniciar Todo el Progreso';
+        }, 4000);
+        return;
+      }
+      resetArmed = false;
+      btnResetAll.textContent = '🗑️ Reiniciar Todo el Progreso';
+      const keepVol = state.musicVolume;
+      const keepSfx = state.sfxEnabled;
+      state = createInitialState();
+      state.musicVolume = keepVol;
+      state.sfxEnabled = keepSfx;
+      saveGame();
+      renderGenerators();
       renderUpgrades();
+      renderPrestigeTab();
+      renderAchievementsAndStats();
       updateCrowdVisual();
       updateHUD();
-      lastTick = performance.now();
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+      showToast('🔄 Partida Reiniciada', '¡Listo para un nuevo comienzo Wonderhoy!', 'pink');
+    });
+
+    // Arranque
+    window.addEventListener('DOMContentLoaded', () => {
+      loadGame();
+      sfxIcon.textContent = state.sfxEnabled ? '🔊' : '🔇';
+      musicVolumeSlider.value = state.musicVolume;
+      bgMusic.volume = state.musicVolume;
+
+      renderGenerators();
+      renderUpgrades();
+      renderPrestigeTab();
+      renderAchievementsAndStats();
+      updateCrowdVisual();
+      updateHUD();
+
+      lastTime = performance.now();
       requestAnimationFrame(gameLoop);
     });
   </script>
